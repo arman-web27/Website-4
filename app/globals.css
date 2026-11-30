@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme {
+  --color-main-bg: #050505;
+  --color-secondary-bg: #0D0D0D;
+  --color-card-bg: #121212;
+  --color-primary-text: #FFFFFF;
+  --color-secondary-text: #A1A1AA;
+  --color-gold: #D4AF37;
+  --color-gold-champagne: #E5C77A;
+  --color-gold-deep: #A98236;
+  --color-gold-border: rgba(212, 175, 55, 0.18);
+  --color-gold-glow: rgba(212, 175, 55, 0.12);
+}
+
+:root {
+  --background: #050505;
+  --foreground: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #050505;
+  color: #FFFFFF;
+}
+
+html:not(.lenis) {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #050505;
+  color: #FFFFFF;
+  overflow-x: clip;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Gold Accent Styles */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF0CA 0%, #E5C77A 25%, #D4AF37 60%, #A98236 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-subtle {
+  background: linear-gradient(135deg, #E5C77A 0%, #D4AF37 50%, #B89028 100%);
+}
+
+.gold-border {
+  border-color: rgba(212, 175, 55, 0.18);
+}
+
+.gold-border-hover:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+}
+
+.gold-glow {
+  box-shadow: 0 0 35px -5px rgba(212, 175, 55, 0.15);
+}
+
+.gold-glow-intense {
+  box-shadow: 0 0 45px -2px rgba(212, 175, 55, 0.28);
+}
+
+.gold-glow-subtle {
+  box-shadow: 0 0 20px -2px rgba(212, 175, 55, 0.08);
+}
+
+/* Typewriter Cursor Blinking */
+@keyframes cursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursorBlink 0.85s step-start infinite;
+}
+
+/* Metallic Gold Button */
+.btn-gold {
+  background: linear-gradient(135deg, #F3D993 0%, #D4AF37 50%, #B38626 100%);
+  color: #050505;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #FFF0CA 0%, #E5C77A 50%, #C49830 100%);
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f1f23;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+/* Hero Intro Reveal Animations */
+.mfa-hero-intro-line {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes mfa-hero-intro-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.intro-portal-glow {
+  box-shadow: 0 0 50px 10px rgba(212, 175, 55, 0.25), inset 0 0 30px rgba(212, 175, 55, 0.15);
+}
+
+/* Subtle grid backdrop pattern */
+.bg-radial-glow {
+  background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.07) 0%, transparent 60%);
+}
+
+.bg-mesh-dark {
+  background-image: radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Hide Next.js dev indicator badge completely */
+next-route-announcer,
+[data-nextjs-toast],
+[data-nextjs-dialog-overlay],
+#nextjs-dev-tools,
+div[data-nextjs-indicator],
+div[data-next-badge],
+div:has(> svg[data-nextjs-indicator]) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
