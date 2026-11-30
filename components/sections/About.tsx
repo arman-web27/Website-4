@@ -214,11 +214,12 @@ export default function About(): React.JSX.Element {
   return (
     <div
       ref={rootRef}
-      className="bg-[radial-gradient(ellipse_90%_35%_at_50%_0%,#13100A_0%,#07070A_38%,#050505_100%)] text-white pt-8 sm:pt-10 pb-0 selection:bg-[#D4AF37] selection:text-black relative overflow-x-clip"
+      className="bg-[radial-gradient(ellipse_85%_36%_at_50%_16%,#13100A_0%,#07070A_42%,#050505_100%)] text-white pt-4 sm:pt-6 pb-0 selection:bg-[#D4AF37] selection:text-black relative overflow-x-clip"
     >
-      {/* Layered champagne-gold ambient glow */}
-      <div className="pointer-events-none absolute top-4 left-1/2 -translate-x-1/2 w-[860px] h-[440px] bg-[radial-gradient(ellipse_at_center,rgba(243,217,147,0.14)_0%,rgba(212,175,55,0.05)_48%,transparent_72%)] blur-3xl" />
-      <div className="pointer-events-none absolute top-20 left-1/2 -translate-x-1/2 w-[420px] h-[220px] bg-[radial-gradient(ellipse_at_center,rgba(255,240,202,0.07)_0%,transparent_70%)] blur-2xl" />
+      {/* Seamless top blend from Services (#050505) + layered champagne-gold ambient glow */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-[#050505] to-transparent z-0" />
+      <div className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[860px] h-[440px] bg-[radial-gradient(ellipse_at_center,rgba(243,217,147,0.13)_0%,rgba(212,175,55,0.05)_48%,transparent_72%)] blur-3xl" />
+      <div className="pointer-events-none absolute top-24 left-1/2 -translate-x-1/2 w-[420px] h-[220px] bg-[radial-gradient(ellipse_at_center,rgba(255,240,202,0.07)_0%,transparent_70%)] blur-2xl" />
 
       {/* ── 1. Founder & CEO Image First -> 2. Fades back on scroll as About AdyGuru emerges from inside ── */}
       <ScrollExpandMedia

@@ -312,16 +312,16 @@ export default function Navbar(): React.JSX.Element {
                       <div className="hidden lg:flex items-center gap-2.5 pl-3 border-l border-[rgba(229,199,122,0.28)]">
                         <span className="text-[10px] uppercase font-bold tracking-[0.15em] text-[#F5F5F7]">Follow Us On:</span>
                         <div className="flex items-center gap-2.5 text-[#E4E4EC]">
-                          <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-[#F3D993] hover:scale-110 transition-all" aria-label="LinkedIn">
+                          <a href="https://in.linkedin.com/company/adyguru" target="_blank" rel="noreferrer" className="hover:text-[#F3D993] hover:scale-110 transition-all" aria-label="LinkedIn">
                             <LinkedInIcon />
                           </a>
-                          <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-[#F3D993] hover:scale-110 transition-all" aria-label="X (Twitter)">
+                          <a href="https://www.facebook.com/AdyguruIndia" target="_blank" rel="noreferrer" className="hover:text-[#F3D993] hover:scale-110 transition-all" aria-label="X (Twitter)">
                             <TwitterXIcon />
                           </a>
                           <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-[#F3D993] hover:scale-110 transition-all" aria-label="Instagram">
                             <InstagramIcon />
                           </a>
-                          <a href="https://facebook.com" target="_blank" rel="noreferrer" className="hover:text-[#F3D993] hover:scale-110 transition-all" aria-label="Facebook">
+                          <a href="https://www.facebook.com/AdyguruIndia" target="_blank" rel="noreferrer" className="hover:text-[#F3D993] hover:scale-110 transition-all" aria-label="Facebook">
                             <FacebookIcon />
                           </a>
                         </div>
@@ -353,7 +353,7 @@ export default function Navbar(): React.JSX.Element {
               />
 
               {/* Left: Brand Logo */}
-              <div className="pl-4 sm:pl-6 py-2.5 sm:py-3 flex items-center relative z-10">
+              <div className="pl-4 sm:pl-6 py-[9px] sm:py-[11px] flex items-center relative z-10">
                 <a
                   href="#home"
                   onClick={(e) => scrollToSection(e, "home")}

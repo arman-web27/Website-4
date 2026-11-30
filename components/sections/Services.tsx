@@ -46,7 +46,7 @@ export default function Services(): React.JSX.Element {
   }, []);
 
   return (
-    <div className="bg-[radial-gradient(ellipse_85%_45%_at_50%_0%,#13100A_0%,#07070A_45%,#050505_100%)] text-white pt-16 sm:pt-20 lg:pt-24 pb-10 sm:pb-14 lg:pb-16 selection:bg-[#D4AF37] selection:text-black relative overflow-x-clip">
+    <div className="bg-[radial-gradient(ellipse_85%_45%_at_50%_0%,#13100A_0%,#07070A_45%,#050505_100%)] text-white pt-16 sm:pt-20 lg:pt-24 pb-6 sm:pb-8 lg:pb-10 selection:bg-[#D4AF37] selection:text-black relative overflow-x-clip">
       {/* Layered champagne-gold ambient lighting behind services */}
       <div className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[840px] h-[440px] bg-[radial-gradient(ellipse_at_center,rgba(243,217,147,0.14)_0%,rgba(212,175,55,0.05)_48%,transparent_72%)] blur-3xl" />
       <div className="pointer-events-none absolute top-28 left-1/2 -translate-x-1/2 w-[420px] h-[220px] bg-[radial-gradient(ellipse_at_center,rgba(255,240,202,0.08)_0%,transparent_70%)] blur-2xl" />

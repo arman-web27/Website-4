@@ -196,7 +196,7 @@ export default function WhyChooseAdyGuru(): React.JSX.Element {
       {/* =====================================================================
           2. INTERACTIVE FANNED CARDS (Aligned to Navbar container hierarchy)
           ===================================================================== */}
-      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 -mt-[28vh] sm:-mt-[32vh] pb-12 sm:pb-16 relative z-10">
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 -mt-[28vh] sm:-mt-[32vh] pb-8 sm:pb-12 relative z-10">
         <div className="max-w-6xl mx-auto">
           <WhyCardsDeck items={WHY_CARDS} />
 

@@ -33,9 +33,9 @@ export interface WhyCardsDeckProps {
 
 const defaultSpring: SpringConfig = {
   type: "spring",
-  stiffness: 240,
-  damping: 25,
-  mass: 0.9,
+  stiffness: 120,
+  damping: 24,
+  mass: 1.1,
 };
 
 const CARD_CONFIGS = [
@@ -79,6 +79,7 @@ export function WhyCardsDeck({
   cardSpacing = 215,
 }: WhyCardsDeckProps): React.JSX.Element {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [layout, setLayout] = useState({
     spacing: cardSpacing,
     containerW: 1152,
@@ -222,6 +223,7 @@ export function WhyCardsDeck({
           const cfg = CARD_CONFIGS[index % CARD_CONFIGS.length];
           const isCurrent = activeIndex === index;
           const isHidden = hasActive && !isCurrent;
+          const isHovered = hoveredIndex === index && !isHidden;
 
           // Position in resting fanned deck
           const restingX = (index - middle) * layout.spacing;
@@ -237,10 +239,10 @@ export function WhyCardsDeck({
           return (
             <motion.div
               key={item.num}
-              initial={{ opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 36 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: index * 0.06 }}
+              transition={{ duration: 0.85, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
               className="contents"
             >
               <motion.div
@@ -268,24 +270,39 @@ export function WhyCardsDeck({
                   scale: isCurrent ? 1 : isHidden ? 0.85 : 1,
                   opacity: isHidden ? 0 : 1,
                 }}
+                onHoverStart={() => {
+                  if (!isHidden) setHoveredIndex(index);
+                }}
+                onHoverEnd={() => {
+                  setHoveredIndex((prev) => (prev === index ? null : prev));
+                }}
+                onFocus={() => {
+                  if (!isHidden) setHoveredIndex(index);
+                }}
+                onBlur={() => {
+                  setHoveredIndex((prev) => (prev === index ? null : prev));
+                }}
                 whileHover={
                   isHidden
                     ? undefined
                     : {
-                        y: isCurrent ? 0 : cfg.y - 10,
-                        scale: isCurrent ? 1 : 1.04,
+                        y: isCurrent ? 0 : cfg.y - 12,
+                        scale: isCurrent ? 1 : 1.05,
                       }
                 }
                 transition={spring}
                 style={{
                   width: cardWidth,
                   height: cardHeight,
-                  zIndex: isCurrent ? 50 : cfg.zIndex,
+                  zIndex: isCurrent ? 50 : isHovered ? 40 : cfg.zIndex,
                   pointerEvents: isHidden ? "none" : "auto",
                 }}
                 className={cn(
                   "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border p-3 sm:p-4 text-left shadow-2xl shadow-black/80 backdrop-blur-xl transition-colors select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]",
                   cfg.surface,
+                  isHovered &&
+                    !isCurrent &&
+                    "border-[#E5C77A]/70 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.92),0_0_28px_rgba(212,175,55,0.22)]",
                   isCurrent &&
                     "border-[#D4AF37]/65 shadow-[0_25px_70px_-15px_rgba(212,175,55,0.28)]"
                 )}

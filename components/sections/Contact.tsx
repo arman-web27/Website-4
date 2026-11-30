@@ -9,7 +9,7 @@ import {
   CheckCircle2,
   AlertCircle,
   ChevronDown,
-  HelpCircle,
+  MessageSquareText,
 } from "lucide-react";
 
 // Change this string to pick any specific Jaipur address or landmark
@@ -149,7 +149,9 @@ export default function Contact(): React.JSX.Element {
   const mapEmbedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(JAIPUR_MAP_QUERY)}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
 
   return (
-    <div className="relative bg-[radial-gradient(ellipse_90%_40%_at_50%_0%,#13100A_0%,#07070A_42%,#050505_100%)] text-white pt-20 sm:pt-28 pb-24 selection:bg-[#D4AF37] selection:text-black overflow-x-clip">
+    <div className="relative bg-[radial-gradient(ellipse_85%_38%_at_50%_14%,#13100A_0%,#07070A_44%,#050505_100%)] text-white pt-12 sm:pt-16 pb-14 sm:pb-16 selection:bg-[#D4AF37] selection:text-black overflow-x-clip">
+      {/* Seamless top blend from #050505 */}
+      <div className="pointer-events-none absolute top-0 inset-x-0 h-24 bg-gradient-to-b from-[#050505] to-transparent z-0" />
       {/* Ambient Radial Gold & Obsidian Glow */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
@@ -530,13 +532,13 @@ export default function Contact(): React.JSX.Element {
       {/* ── Frequently Asked Questions ── */}
       <section
         id="faq"
-        className="relative z-10 w-full px-4 sm:px-8 lg:px-12 xl:px-16 mt-24 sm:mt-28 scroll-mt-28"
+        className="relative z-10 w-full px-4 sm:px-8 lg:px-12 xl:px-16 mt-16 sm:mt-20 scroll-mt-28"
       >
         {/* Ambient champagne-gold glow behind FAQ */}
         <div className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-[780px] h-[360px] bg-[radial-gradient(ellipse_at_center,rgba(243,217,147,0.11)_0%,rgba(212,175,55,0.04)_50%,transparent_74%)] blur-3xl" />
 
         <div className="relative z-10 max-w-6xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
             <motion.span
               initial={prefersReduced ? false : { opacity: 0, y: 20 }}
               whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
@@ -544,7 +546,7 @@ export default function Contact(): React.JSX.Element {
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               className="inline-flex items-center gap-2 rounded-full border border-[rgba(229,199,122,0.38)] bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(229,199,122,0.1)_100%)] backdrop-blur-md px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F3D993] shadow-[0_8px_24px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,243,210,0.2)]"
             >
-              <HelpCircle className="h-3.5 w-3.5 text-[#E5C77A]" />
+              <MessageSquareText className="h-3.5 w-3.5 text-[#E5C77A]" />
               Clear Answers
             </motion.span>
 

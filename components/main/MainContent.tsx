@@ -52,8 +52,8 @@ export default function MainContent(): React.JSX.Element {
       </section>
 
       {/* Decorative Section Separator */}
-      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div className="max-w-6xl mx-auto h-px bg-gradient-to-r from-transparent via-[rgba(212,175,55,0.25)] to-transparent" />
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#050505]">
+        <div className="max-w-6xl mx-auto h-px bg-gradient-to-r from-transparent via-[rgba(229,199,122,0.22)] to-transparent" />
       </div>
 
       {/* ==========================================
@@ -64,8 +64,8 @@ export default function MainContent(): React.JSX.Element {
       </section>
 
       {/* Decorative Section Separator */}
-      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div className="max-w-6xl mx-auto h-px bg-gradient-to-r from-transparent via-[rgba(212,175,55,0.25)] to-transparent" />
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#050505]">
+        <div className="max-w-6xl mx-auto h-px bg-gradient-to-r from-transparent via-[rgba(229,199,122,0.22)] to-transparent" />
       </div>
 
       {/* ==========================================
@@ -86,8 +86,8 @@ export default function MainContent(): React.JSX.Element {
       <WhyChooseAdyGuru />
 
       {/* Decorative Section Separator */}
-      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div className="max-w-6xl mx-auto h-px bg-gradient-to-r from-transparent via-[rgba(212,175,55,0.25)] to-transparent" />
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#050505]">
+        <div className="max-w-6xl mx-auto h-px bg-gradient-to-r from-transparent via-[rgba(229,199,122,0.22)] to-transparent" />
       </div>
 
       {/* ==========================================

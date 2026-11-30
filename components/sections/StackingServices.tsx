@@ -262,7 +262,7 @@ export default function StackingServices({
               trigger: cards[i + 1],
               start: "top bottom",
               end: `top ${top}`,
-              scrub: true,
+              scrub: 1.1,
               invalidateOnRefresh: true,
             },
           }

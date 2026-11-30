@@ -24,10 +24,10 @@ const SERVICE_LINKS: FooterLink[] = [
 ];
 
 const SOCIAL_LINKS: FooterLink[] = [
-  { label: "LinkedIn", href: "https://linkedin.com", external: true },
+  { label: "LinkedIn", href: "https://in.linkedin.com/company/adyguru", external: true },
   { label: "Instagram", href: "https://instagram.com", external: true },
-  { label: "Facebook", href: "https://facebook.com", external: true },
-  { label: "X", href: "https://x.com", external: true },
+  { label: "Facebook", href: "https://www.facebook.com/AdyguruIndia", external: true },
+  { label: "X", href: "https://www.facebook.com/AdyguruIndia", external: true },
 ];
 
 export default function Footer() {
