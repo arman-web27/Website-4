@@ -82,12 +82,10 @@ function LayoutTextFlip({
   text,
   words = DYNAMIC_KEYWORDS,
   duration = 3000,
-  glowRef,
 }: {
   text?: string;
   words?: string[];
   duration?: number;
-  glowRef?: React.Ref<HTMLSpanElement>;
 }): React.JSX.Element {
   const [currentIndex, setCurrentIndex] = useState(0);
   const prefersReduced = useReducedMotion();
@@ -102,11 +100,6 @@ function LayoutTextFlip({
  
   return (
     <span className="relative inline-flex flex-wrap items-center justify-center gap-3 text-center">
-      <span
-        className="pointer-events-none absolute -inset-3 -z-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,199,122,0.26)_0%,rgba(212,175,55,0.08)_50%,transparent_75%)] blur-2xl"
-        aria-hidden="true"
-      />
- 
       {text && (
         <motion.span
           layoutId="subtext"
@@ -119,14 +112,8 @@ function LayoutTextFlip({
       <motion.span
         layout
         transition={{ layout: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } }}
-        className="relative inline-flex items-center justify-center overflow-hidden rounded-2xl border border-[rgba(229,199,122,0.38)] bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(14,14,20,0.88)_55%,rgba(229,199,122,0.1)_100%)] px-5 sm:px-7 py-1 sm:py-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.65),0_0_28px_rgba(212,175,55,0.16),inset_0_1px_0_rgba(255,243,210,0.22)] backdrop-blur-xl"
+        className="relative inline-flex items-center justify-center overflow-hidden px-2 py-0.5"
       >
-        {/* Ribbon-driven glass highlight (opacity set from the ribbon timeline) */}
-        <span
-          ref={glowRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 bg-[linear-gradient(120deg,rgba(255,244,214,0.06)_0%,rgba(255,236,190,0.26)_50%,rgba(255,244,214,0.06)_100%)] shadow-[inset_0_0_28px_rgba(243,217,147,0.4)]"
-        />
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={currentIndex}
@@ -325,7 +312,6 @@ export default function Home(): React.JSX.Element {
  
   const ribbonWrapRef = useRef<HTMLDivElement>(null);
   const ribbonPathRef = useRef<SVGPathElement>(null);
-  const pillGlowRef = useRef<HTMLSpanElement>(null);
   const metaCardRef = useRef<HTMLAnchorElement>(null);
   const googleCardRef = useRef<HTMLAnchorElement>(null);
  
@@ -513,12 +499,6 @@ export default function Home(): React.JSX.Element {
         w.style.setProperty("--shine", `${pct}%`);
       }
  
-      // "Sales." pill lights up as the ribbon passes
-      if (pillGlowRef.current) {
-        const f = active ? proximity(sx, pillGlowRef.current.getBoundingClientRect(), 1.8) : 0;
-        pillGlowRef.current.style.opacity = String(f);
-      }
- 
       // Cards brighten as the ribbon crosses above them
       for (const c of cards) {
         const f = active ? proximity(sx, c.getBoundingClientRect(), 1.4) : 0;
@@ -699,7 +679,7 @@ export default function Home(): React.JSX.Element {
                 {/* Eyebrow Badge */}
                 <div
                   ref={badgeRef}
-                  className="group relative overflow-hidden inline-flex items-center gap-2.5 px-4.5 py-2 rounded-full bg-[linear-gradient(135deg,rgba(255,255,255,0.07)_0%,rgba(229,199,122,0.11)_100%)] backdrop-blur-xl border border-[rgba(229,199,122,0.42)] shadow-[0_10px_32px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,243,210,0.28)] mb-7"
+                  className="group relative overflow-hidden inline-flex items-center gap-2.5 px-4.5 py-2 rounded-full bg-[linear-gradient(135deg,rgba(255,255,255,0.07)_0%,rgba(229,199,122,0.11)_100%)] backdrop-blur-xl border border-[rgba(229,199,122,0.42)] shadow-[0_10px_32px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,243,210,0.28)] mb-6"
                 >
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F3D993] opacity-75" />
@@ -716,7 +696,7 @@ export default function Home(): React.JSX.Element {
                 </div>
  
                 {/* Headline */}
-                <h1 className="relative text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-extrabold tracking-tight text-[#FAFAFC] leading-[1.1] mb-7 drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]">
+                <h1 className="relative text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-extrabold tracking-tight text-[#FAFAFC] leading-[1.1] mb-8 drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]">
                   {/* Line 1 */}
                   <div
                     ref={line1Ref}
@@ -748,8 +728,8 @@ export default function Home(): React.JSX.Element {
                   </div>
  
                   {/* Line 3 */}
-                  <div ref={line3Ref} className="mt-2.5 flex items-center justify-center">
-                    <LayoutTextFlip words={DYNAMIC_KEYWORDS} duration={3000} glowRef={pillGlowRef} />
+                  <div ref={line3Ref} className="mt-1 flex items-center justify-center">
+                    <LayoutTextFlip words={DYNAMIC_KEYWORDS} duration={3000} />
                   </div>
  
                   {/* ===== GOLDEN RIBBON SWEEP OVERLAY ===== */}
