@@ -148,7 +148,7 @@ function getCardSurfaceClass(index: number): string {
   return "bg-gradient-to-br from-[#0D0D12] via-[#0A0A0E] to-[#070709] border-[rgba(212,175,55,0.25)]";
 }
 
-export default function StackingServices({
+function StackingServices({
   services = SERVICES_DATA,
 }: {
   services?: StackService[];
@@ -222,8 +222,8 @@ export default function StackingServices({
       if (cards.length < 2) return;
 
       const last = cards[cards.length - 1];
-      const baseTop = 96; // Clears the floating navbar cleanly
-      const stepOffset = 18; // Visible stacked deck offset per card
+      const baseTop = 96;
+      const stepOffset = 18;
       const endTop = baseTop + (cards.length - 1) * stepOffset;
 
       const cleanups: Array<() => void> = [];
@@ -250,7 +250,6 @@ export default function StackingServices({
 
         const targetScale = 1 - (cards.length - 1 - i) * 0.032;
 
-        // fromTo ensures brightness starts at 1 instead of 0
         const tw = gsap.fromTo(
           inner,
           { scale: 1, filter: "brightness(1)" },
@@ -312,7 +311,6 @@ export default function StackingServices({
             >
               {/* Left Column: Copy, Tags & CTA */}
               <div className="flex flex-col items-start gap-3.5 sm:gap-4 text-left">
-                {/* Icon + Category Label */}
                 <div className="svc-anim-heading flex items-center gap-3.5">
                   <span className="inline-grid place-items-center w-11 h-11 rounded-xl bg-[rgba(212,175,55,0.12)] border border-[rgba(212,175,55,0.28)] shrink-0">
                     <ServiceIcon iconKey={service.iconKey} />
@@ -322,17 +320,14 @@ export default function StackingServices({
                   </div>
                 </div>
 
-                {/* Title */}
                 <h3 className="svc-anim-heading text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#FAFAFC] tracking-tight leading-[1.12] mt-1">
                   {service.title}
                 </h3>
 
-                {/* Description */}
                 <p className="svc-anim-desc text-sm sm:text-[15.5px] text-[#C8C8D2] leading-relaxed max-w-xl">
                   {service.description}
                 </p>
 
-                {/* Deliverable Tags */}
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {service.tags.map((tag) => (
                     <span
@@ -345,7 +340,6 @@ export default function StackingServices({
                   ))}
                 </div>
 
-                {/* CTA Button */}
                 {service.href && (
                   <div className="svc-anim-cta pt-2">
                     <NextLink
@@ -359,7 +353,7 @@ export default function StackingServices({
                 )}
               </div>
 
-              {/* Right Column: Visual Media + Metric Overlay */}
+              {/* Right Column: Visual Media */}
               <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden border border-[rgba(212,175,55,0.2)] bg-[#07070A] group">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -373,6 +367,86 @@ export default function StackingServices({
           </article>
         );
       })}
+    </div>
+  );
+}
+
+export default function Services(): React.JSX.Element {
+  const headerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !headerRef.current) return;
+
+    const ctx = gsap.context(() => {
+      const items = headerRef.current?.querySelectorAll(".svc-header-anim");
+      if (!items || items.length === 0) return;
+
+      gsap.fromTo(
+        items,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          stagger: 0.16,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: headerRef.current,
+            start: "top 84%",
+            once: true,
+          },
+        }
+      );
+    }, headerRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div className="bg-[radial-gradient(ellipse_85%_45%_at_50%_0%,#13100A_0%,#07070A_45%,#050505_100%)] text-white pt-16 sm:pt-20 lg:pt-24 pb-6 sm:pb-8 lg:pb-10 selection:bg-[#D4AF37] selection:text-black relative overflow-x-clip">
+      {/* Layered champagne-gold ambient lighting behind services */}
+      <div className="pointer-events-none absolute top-16 left-1/2 -translate-x-1/2 w-[840px] h-[440px] bg-[radial-gradient(ellipse_at_center,rgba(243,217,147,0.14)_0%,rgba(212,175,55,0.05)_48%,transparent_72%)] blur-3xl" />
+      <div className="pointer-events-none absolute top-28 left-1/2 -translate-x-1/2 w-[420px] h-[220px] bg-[radial-gradient(ellipse_at_center,rgba(255,240,202,0.08)_0%,transparent_70%)] blur-2xl" />
+
+      {/* Anchor Points for Navbar Dropdown & Hero Cards */}
+      <span id="meta-ads" className="absolute -top-28" />
+      <span id="google-ads" className="absolute -top-28" />
+      <span id="lead-generation" className="absolute -top-28" />
+      <span id="web-design" className="absolute -top-28" />
+      <span id="creative-strategy" className="absolute -top-28" />
+      <span id="tracking-analytics" className="absolute -top-28" />
+
+      {/* Services Section Header */}
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10 text-center">
+        <div className="max-w-6xl mx-auto">
+          <div ref={headerRef} className="max-w-3xl mx-auto">
+            <div className="svc-header-anim inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(229,199,122,0.09)_100%)] backdrop-blur-md border border-[rgba(229,199,122,0.36)] text-xs uppercase tracking-[0.2em] font-semibold text-[#F3D993] mb-5 shadow-[0_8px_24px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,243,210,0.2)]">
+              <Layers className="w-3.5 h-3.5 text-[#E5C77A]" />
+              What We Do
+            </div>
+
+            <h2 className="svc-header-anim text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#FAFAFC] tracking-tight leading-[1.12] drop-shadow-[0_2px_18px_rgba(0,0,0,0.6)]">
+              Performance Marketing. Built to Drive{" "}
+              <span className="gold-gradient-text">Results.</span>
+            </h2>
+
+            <p className="svc-header-anim mt-4 text-sm sm:text-base md:text-lg text-[#C8C8D2] leading-relaxed max-w-2xl mx-auto">
+              We combine strategic advertising and creative campaigns to generate quality leads, acquire customers, and drive revenue.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Stacking Cards Services Showcase */}
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mt-10 sm:mt-14 relative z-10">
+        <div className="max-w-6xl mx-auto">
+          <StackingServices />
+        </div>
+      </div>
     </div>
   );
 }

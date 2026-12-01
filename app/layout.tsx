@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import SmoothScrolling from "@/components/SmoothScrolling";
-import CustomCursor from "@/components/ui/CustomCursor";
+import ClientShell from "./ClientShell";
+import Nav from "@/components/pages/Nav";
+import Footer from "@/components/pages/Footer";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
     "Google Ads",
     "Lead Generation",
     "Conversion Rate Optimization",
-    "Digital Advertising"
+    "Digital Advertising",
   ],
   authors: [{ name: "AdyGuru" }],
 };
@@ -46,12 +45,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={manrope.variable}>
       <body className="min-h-screen bg-[#050505] text-white flex flex-col antialiased selection:bg-[#D4AF37] selection:text-black">
-        <SmoothScrolling>
-          <CustomCursor />
-          <Navbar />
+        <ClientShell>
+          <Nav />
           <main className="flex-grow">{children}</main>
           <Footer />
-        </SmoothScrolling>
+        </ClientShell>
       </body>
     </html>
   );

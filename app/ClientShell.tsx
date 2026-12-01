@@ -1,11 +1,18 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { ReactNode, useEffect, useRef } from "react";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const INTERACTIVE_SELECTOR = 'a, button, [role="button"], input, textarea, select, summary';
 
-export default function CustomCursor(): React.JSX.Element | null {
-  const [enabled, setEnabled] = useState(false);
+function CustomCursor(): React.JSX.Element {
   const dotRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
 
@@ -15,8 +22,6 @@ export default function CustomCursor(): React.JSX.Element | null {
     const isFinePointer = window.matchMedia("(pointer: fine)").matches;
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!isFinePointer || prefersReduced) return;
-
-    setEnabled(true);
 
     let rafId = 0;
     let isVisible = false;
@@ -104,12 +109,12 @@ export default function CustomCursor(): React.JSX.Element | null {
 
           if (isHoveringInteractive) {
             ring.style.borderColor = "rgba(243, 217, 147, 0.85)";
-            ring.style.backgroundColor = "rgba(229, 199, 122, 0.06)";
-            ring.style.boxShadow = "0 0 18px rgba(212, 175, 55, 0.2)";
+            ring.style.backgroundColor = "transparent";
+            ring.style.boxShadow = "none";
           } else {
             ring.style.borderColor = "rgba(229, 199, 122, 0.65)";
-            ring.style.backgroundColor = "rgba(229, 199, 122, 0.02)";
-            ring.style.boxShadow = "0 0 14px rgba(212, 175, 55, 0.12)";
+            ring.style.backgroundColor = "transparent";
+            ring.style.boxShadow = "none";
           }
         }
       }
@@ -134,14 +139,11 @@ export default function CustomCursor(): React.JSX.Element | null {
     };
   }, []);
 
-  if (!enabled) return null;
-
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden"
     >
-      {/* Outer Champagne-Gold Ring */}
       <div
         ref={ringRef}
         className="fixed top-0 left-0 rounded-full border-[1.5px] will-change-[transform,width,height] transition-[opacity,border-color,background-color,box-shadow] duration-200"
@@ -152,13 +154,65 @@ export default function CustomCursor(): React.JSX.Element | null {
           borderColor: "rgba(229, 199, 122, 0.65)",
         }}
       />
-
-      {/* Inner Champagne-Gold Dot */}
       <div
         ref={dotRef}
         className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-[#F3D993] shadow-[0_0_10px_rgba(229,199,122,0.85)] will-change-transform transition-opacity duration-150"
         style={{ opacity: 0 }}
       />
     </div>
+  );
+}
+
+export default function ClientShell({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+    window.scrollTo(0, 0);
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    });
+
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const update = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+    ScrollTrigger.refresh();
+
+    const onLoadRefresh = () => {
+      ScrollTrigger.refresh();
+    };
+    window.addEventListener("load", onLoadRefresh);
+
+    (window as unknown as { __lenis?: Lenis | null }).__lenis = lenis;
+    lenis.scrollTo(0, { immediate: true });
+
+    return () => {
+      window.removeEventListener("load", onLoadRefresh);
+      gsap.ticker.remove(update);
+      lenis.destroy();
+      (window as unknown as { __lenis?: Lenis | null }).__lenis = null;
+    };
+  }, []);
+
+  return (
+    <>
+      <CustomCursor />
+      {children}
+    </>
   );
 }
