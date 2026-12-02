@@ -475,7 +475,7 @@ export default function About(): React.JSX.Element {
     { value: `${YEARS_EXPERIENCE}+`, label: "Years of Experience", icon: Calendar },
     { value: "200+", label: "Brands Scaled", icon: Rocket },
     { value: "₹50Cr+", label: "Ad Spend Managed", icon: TrendingUp },
-    { value: "4.8x", label: "Avg. ROAS Delivered", icon: BarChart2 },
+    { value: "5.2x", label: "Avg. ROAS Delivered", icon: BarChart2 },
   ];
 
   const milestones = [
@@ -641,7 +641,7 @@ export default function About(): React.JSX.Element {
       {/* 1. Founder & CEO Image First -> 2. Fades back on scroll as About AdyGuru emerges from inside */}
       <ScrollExpandMedia
         mediaType="image"
-        mediaSrc="/Founder.jpeg"
+        mediaSrc="/Founder.png"
         title="Founder & CEO"
         founderName="Sultan Singh Prajapat"
         overlayContent={

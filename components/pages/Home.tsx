@@ -7,8 +7,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Award,
-  TrendingUp,
-  Zap,
   Target,
   BadgeDollarSign,
   Users,
@@ -676,21 +674,91 @@ export default function Home(): React.JSX.Element {
           <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 relative z-10">
             <div className="max-w-6xl mx-auto">
               <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
-                {/* Eyebrow Badge */}
+                {/* Eyebrow Badge — Bespoke Architectural Luxury Crest (Same Size & Content, No Generic Icons) */}
                 <div
                   ref={badgeRef}
-                  className="group relative overflow-hidden inline-flex items-center gap-2.5 px-4.5 py-2 rounded-full bg-[linear-gradient(135deg,rgba(255,255,255,0.07)_0%,rgba(229,199,122,0.11)_100%)] backdrop-blur-xl border border-[rgba(229,199,122,0.42)] shadow-[0_10px_32px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,243,210,0.28)] mb-6"
+                  className="group relative overflow-hidden inline-flex items-center gap-2.5 px-4.5 py-2 rounded-full bg-[#07070B]/90 backdrop-blur-2xl border border-[#E5C77A]/40 shadow-[0_14px_38px_rgba(0,0,0,0.85),0_0_26px_rgba(212,175,55,0.16),inset_0_1px_0_rgba(255,248,220,0.32),inset_0_-1px_0_rgba(212,175,55,0.2)] mb-6"
                 >
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F3D993] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E5C77A]" />
+                  {/* Travelling 360° Liquid Gold Rim Light */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-full overflow-hidden"
+                    style={{
+                      padding: "1px",
+                      WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+                      WebkitMaskComposite: "xor",
+                      mask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)",
+                      maskComposite: "exclude",
+                    }}
+                  >
+                    <span
+                      className="absolute left-1/2 top-1/2 aspect-square w-[320%]"
+                      style={{
+                        background:
+                          "conic-gradient(from 0deg, transparent 0deg, transparent 250deg, rgba(229,199,122,0.25) 295deg, #F3D993 338deg, #FFFDF5 352deg, transparent 360deg)",
+                        animation: "mfaBeamSpin 5.5s linear infinite",
+                      }}
+                    />
                   </span>
-                  <Award className="w-4 h-4 text-[#E5C77A]" />
-                  <span className="text-xs uppercase tracking-[0.22em] font-semibold text-[#F5DF9E]">
+
+                  {/* Inner Ambient Royal Gold Glow & Top Specular Filigree Line */}
+                  <span className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(ellipse_at_top,rgba(243,217,147,0.18)_0%,rgba(212,175,55,0.04)_55%,transparent_100%)]" />
+                  <span className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[1px] bg-gradient-to-r from-transparent via-[#FFF6D6] to-transparent opacity-85" />
+                  <span className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent" />
+
+                  {/* Left Bespoke Architectural Diamond Filigree (Handcrafted SVG, No Generic Icon) */}
+                  <span className="relative flex items-center" aria-hidden="true">
+                    <svg className="w-5 h-2.5 overflow-visible shrink-0" viewBox="0 0 22 10" fill="none">
+                      <line x1="0" y1="5" x2="10" y2="5" stroke="url(#mfa-crest-grad-l)" strokeWidth="1.2" strokeLinecap="round" />
+                      <path
+                        d="M15 0.8L19.2 5L15 9.2L10.8 5L15 0.8Z"
+                        fill="url(#mfa-crest-dia)"
+                        stroke="#FFF6D6"
+                        strokeWidth="0.6"
+                      />
+                      <circle cx="7.5" cy="5" r="1" fill="#F3D993" />
+                      <defs>
+                        <linearGradient id="mfa-crest-grad-l" x1="0" y1="5" x2="10" y2="5" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#D4AF37" stopOpacity="0" />
+                          <stop offset="100%" stopColor="#F3D993" stopOpacity="1" />
+                        </linearGradient>
+                        <linearGradient id="mfa-crest-dia" x1="15" y1="0.8" x2="15" y2="9.2" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#FFFDF5" />
+                          <stop offset="50%" stopColor="#F3D993" />
+                          <stop offset="100%" stopColor="#B8862E" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </span>
+
+                  {/* Exact Same Content & Font Size with Rich Metallic Gold Foil Depth */}
+                  <span className="relative z-10 text-xs uppercase tracking-[0.22em] font-bold bg-[linear-gradient(180deg,#FFFFFF_0%,#FFF4D0_38%,#E5C77A_78%,#C99A3B_100%)] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(229,199,122,0.38)]">
                     Top Performance Marketing Agency in Jaipur
                   </span>
+
+                  {/* Right Bespoke Architectural Diamond Filigree */}
+                  <span className="relative flex items-center" aria-hidden="true">
+                    <svg className="w-5 h-2.5 overflow-visible shrink-0" viewBox="0 0 22 10" fill="none">
+                      <path
+                        d="M7 0.8L11.2 5L7 9.2L2.8 5L7 0.8Z"
+                        fill="url(#mfa-crest-dia)"
+                        stroke="#FFF6D6"
+                        strokeWidth="0.6"
+                      />
+                      <circle cx="14.5" cy="5" r="1" fill="#F3D993" />
+                      <line x1="12" y1="5" x2="22" y2="5" stroke="url(#mfa-crest-grad-r)" strokeWidth="1.2" strokeLinecap="round" />
+                      <defs>
+                        <linearGradient id="mfa-crest-grad-r" x1="12" y1="5" x2="22" y2="5" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#F3D993" stopOpacity="1" />
+                          <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </span>
+
+                  {/* Soft Luxury Sheen Pass */}
                   <span
-                    className="pointer-events-none absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                    className="pointer-events-none absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-[#FFF6D6]/20 to-transparent"
                     style={{ animation: "mfaShimmerSweep 4.5s ease-in-out infinite" }}
                   />
                 </div>
@@ -833,37 +901,6 @@ export default function Home(): React.JSX.Element {
               {/* SHOWREEL / COMMAND CENTER VIDEO CARD */}
               <div ref={dashboardRef} className="relative mt-12 sm:mt-16 w-full">
                 <div
-                  className="hidden lg:flex items-center gap-3.5 absolute -left-7 top-16 z-30 px-4 py-3 rounded-2xl bg-[#0B0B11]/85 backdrop-blur-2xl border border-[rgba(229,199,122,0.42)] shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_25px_rgba(212,175,55,0.18)] animate-bounce"
-                  style={{ animationDuration: "5.5s" }}
-                >
-                  <div className="w-10 h-10 rounded-xl bg-[rgba(229,199,122,0.15)] border border-[rgba(229,199,122,0.4)] flex items-center justify-center text-[#F3D993]">
-                    <TrendingUp className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-sm font-extrabold text-white">4.8x – 7.2x</span>
-                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                        +340%
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-[#B8B8C6]">Average Client ROAS</p>
-                  </div>
-                </div>
- 
-                <div
-                  className="hidden lg:flex items-center gap-3.5 absolute -right-7 bottom-14 z-30 px-4 py-3 rounded-2xl bg-[#0B0B11]/85 backdrop-blur-2xl border border-[rgba(229,199,122,0.42)] shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_25px_rgba(212,175,55,0.18)] animate-bounce"
-                  style={{ animationDuration: "6.5s" }}
-                >
-                  <div className="w-10 h-10 rounded-xl bg-[rgba(229,199,122,0.15)] border border-[rgba(229,199,122,0.4)] flex items-center justify-center text-[#F3D993]">
-                    <Zap className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-extrabold gold-gradient-text">Real-Time Scaling</div>
-                    <p className="text-[11px] text-[#B8B8C6]">Full-Funnel Attribution</p>
-                  </div>
-                </div>
- 
-                <div
                   className="hero-video-card relative w-full rounded-[26px] sm:rounded-[32px] p-[1.5px] overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.95),0_0_65px_rgba(212,175,55,0.16)] group"
                   style={{ willChange: "transform, opacity" }}
                 >
@@ -879,23 +916,6 @@ export default function Home(): React.JSX.Element {
  
                   <div className="relative rounded-[25px] sm:rounded-[31px] bg-[#07070B] overflow-hidden">
                     <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#F3D993] to-transparent opacity-90 z-20" />
- 
-                    <div className="relative z-20 flex items-center justify-between px-4 sm:px-6 py-3 bg-[linear-gradient(180deg,rgba(18,18,26,0.95)_0%,rgba(10,10,15,0.85)_100%)] border-b border-[rgba(229,199,122,0.18)] backdrop-blur-xl">
-                      <div className="flex items-center gap-3">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]/80 border border-[#FF5F56]" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]/80 border border-[#FFBD2E]" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]/80 border border-[#27C93F]" />
-                        </div>
-                        <div className="h-3.5 w-[1px] bg-white/10 hidden sm:block" />
-                        <div className="flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[rgba(229,199,122,0.1)] border border-[rgba(229,199,122,0.28)]">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping" />
-                          <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F3D993]">
-                            Growth Engine Showreel
-                          </span>
-                        </div>
-                      </div>
-                    </div>
  
                     <div className="relative w-full aspect-[16/9] sm:aspect-[16/9] md:aspect-[21/9] lg:aspect-[16/9] max-h-[580px] overflow-hidden bg-black flex items-center justify-center">
                       <video
@@ -928,4 +948,3 @@ export default function Home(): React.JSX.Element {
     </div>
   );
 }
- 
