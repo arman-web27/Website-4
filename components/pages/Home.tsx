@@ -236,63 +236,6 @@ const PARTICLES = [
   { top: "32%", left: "76%", size: "3.5px", dur: "8.5s", delay: "0.4s" },
 ];
  
-/* ------------------------------------------------------------------ */
-/* GOLDEN RIBBON SWEEP (the main GIF animation)                        */
-/* ------------------------------------------------------------------ */
-// S-curve: starts low on the left, crests across "Measurable Business", tails down to the right.
-const RIBBON_PATH_A =
-  "M -60 220 C 80 272, 260 244, 420 162 S 700 92, 820 120 S 980 198, 1060 212";
-const RIBBON_PATH_B =
-  "M -60 234 C 84 288, 270 258, 432 176 S 706 108, 826 136 S 986 214, 1060 228";
- 
-// [dash length, stroke width, color, opacity] — stacked dashes make a tapered comet tail
-const RIBBON_CORE: [number, number, string, number][] = [
-  [440, 1.2, "#B8862E", 0.35],
-  [280, 2, "#E5C77A", 0.6],
-  [160, 3, "#F3D993", 0.9],
-  [70, 4, "#FFF8E1", 1],
-];
-const RIBBON_STRAND: [number, number, string, number][] = [
-  [360, 0.8, "#E5C77A", 0.35],
-  [180, 1.4, "#F3D993", 0.7],
-];
-const RIBBON_GLOW: [number, number, string, number][] = [
-  [320, 16, "#D4AF37", 0.45],
-  [140, 26, "#F3D993", 0.55],
-];
-const RIBBON_PARTICLE_COUNT = 42;
- 
-function RibbonLayer({
-  data,
-  path,
-  pathRef,
-}: {
-  data: [number, number, string, number][];
-  path: string;
-  pathRef?: React.Ref<SVGPathElement>;
-}): React.JSX.Element {
-  return (
-    <>
-      {pathRef && <path ref={pathRef} d={path} fill="none" stroke="none" />}
-      {data.map(([len, w, c, o], i) => (
-        <path
-          key={i}
-          data-dash={len}
-          d={path}
-          pathLength={1000}
-          fill="none"
-          stroke={c}
-          strokeOpacity={o}
-          strokeWidth={w}
-          strokeLinecap="round"
-          strokeDasharray={`${len} 4000`}
-          strokeDashoffset={len + 200}
-        />
-      ))}
-    </>
-  );
-}
- 
 export default function Home(): React.JSX.Element {
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -307,11 +250,6 @@ export default function Home(): React.JSX.Element {
   const cardsRef = useRef<HTMLDivElement>(null);
   const trustRef = useRef<HTMLDivElement>(null);
   const dashboardRef = useRef<HTMLDivElement>(null);
- 
-  const ribbonWrapRef = useRef<HTMLDivElement>(null);
-  const ribbonPathRef = useRef<SVGPathElement>(null);
-  const metaCardRef = useRef<HTMLAnchorElement>(null);
-  const googleCardRef = useRef<HTMLAnchorElement>(null);
  
   // Scroll-driven 3D perspective & scale reveal on Hero Video Card
   useEffect(() => {
@@ -455,88 +393,6 @@ export default function Home(): React.JSX.Element {
     };
   }, []);
  
-  // GIF loop: golden ribbon sweep + sparkle trail + text shine + pill / card glow (3s cycle)
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const wrap = ribbonWrapRef.current;
-    const path = ribbonPathRef.current;
-    if (reduced || !wrap || !path) return;
- 
-    const dashEls = Array.from(wrap.querySelectorAll<SVGPathElement>("[data-dash]"));
-    const sparks = Array.from(wrap.querySelectorAll<HTMLSpanElement>("[data-spark]"));
-    const words = line2Ref.current
-      ? Array.from(line2Ref.current.querySelectorAll<HTMLElement>(".hero-word-anim"))
-      : [];
-    const cards = [metaCardRef.current, googleCardRef.current].filter(Boolean) as HTMLElement[];
-    const total = path.getTotalLength();
-    const state = { p: -200 };
-    let sparkIdx = 0;
-    let frame = 0;
- 
-    const proximity = (x: number, r: DOMRect, spread: number) =>
-      Math.max(0, 1 - Math.abs(x - (r.left + r.width / 2)) / (r.width * spread));
- 
-    const render = () => {
-      const p = state.p;
-      for (const el of dashEls) {
-        const len = Number(el.dataset.dash);
-        el.style.strokeDashoffset = String(len - p);
-      }
- 
-      const active = p > 0 && p < 1000;
-      const ctm = path.getScreenCTM();
-      if (!ctm) return;
-      const pt = path.getPointAtLength((Math.min(Math.max(p, 0), 1000) / 1000) * total);
-      const sx = ctm.a * pt.x + ctm.c * pt.y + ctm.e;
-      const sy = ctm.b * pt.x + ctm.d * pt.y + ctm.f;
- 
-      // Shine sweep across "Measurable Business"
-      for (const w of words) {
-        const r = w.getBoundingClientRect();
-        const pct = active ? ((sx - r.left) / Math.max(r.width, 1)) * 100 : -80;
-        w.style.setProperty("--shine", `${pct}%`);
-      }
- 
-      // Cards brighten as the ribbon crosses above them
-      for (const c of cards) {
-        const f = active ? proximity(sx, c.getBoundingClientRect(), 1.4) : 0;
-        c.style.setProperty("--ribbon", String(f));
-      }
- 
-      // Sparkle trail
-      frame++;
-      if (active && frame % 2 === 0 && sparks.length) {
-        const wr = wrap.getBoundingClientRect();
-        const el = sparks[sparkIdx++ % sparks.length];
-        const x = sx - wr.left + gsap.utils.random(-16, 16);
-        const y = sy - wr.top + gsap.utils.random(-10, 12);
-        gsap.killTweensOf(el);
-        gsap.fromTo(
-          el,
-          { x, y, opacity: 1, scale: gsap.utils.random(0.6, 1.5) },
-          {
-            x: x + gsap.utils.random(-80, 15),
-            y: y + gsap.utils.random(-30, 55),
-            opacity: 0,
-            scale: 0.2,
-            duration: gsap.utils.random(0.9, 1.8),
-            ease: "power2.out",
-          }
-        );
-      }
-    };
- 
-    // Starts right after the intro reveal; ~2.3s sweep + 0.7s rest = 3s loop like the GIF
-    const loop = gsap.timeline({ repeat: -1, repeatDelay: 0.7, delay: 3.6 });
-    loop.fromTo(state, { p: -200 }, { p: 1500, duration: 2.3, ease: "power1.inOut", onUpdate: render });
-    render();
- 
-    return () => {
-      loop.kill();
-      gsap.killTweensOf(sparks);
-    };
-  }, []);
- 
   const lenisJump = (id: string) => (e: React.MouseEvent) => {
     if (typeof window !== "undefined" && (window as any).__lenis) {
       e.preventDefault();
@@ -573,32 +429,6 @@ export default function Home(): React.JSX.Element {
         @keyframes mfaTwinkle {
           0%, 100% { opacity: 0.15; transform: scale(0.7); }
           50% { opacity: 1; transform: scale(1.2); }
-        }
-        .mfa-shine-text {
-          --shine: -80%;
-          background-image:
-            linear-gradient(100deg,
-              transparent calc(var(--shine) - 16%),
-              rgba(255, 250, 232, 0.95) var(--shine),
-              transparent calc(var(--shine) + 16%)),
-            linear-gradient(180deg, #F6E3A8 0%, #E5C77A 45%, #C99A3B 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-          -webkit-text-fill-color: transparent;
-        }
-        .mfa-ribbon-card {
-          --ribbon: 0;
-        }
-        .mfa-ribbon-card::after {
-          content: "";
-          position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          pointer-events: none;
-          opacity: var(--ribbon);
-          background: linear-gradient(120deg, rgba(255,244,214,0.02), rgba(255,236,190,0.12), rgba(255,244,214,0.02));
-          box-shadow: inset 0 0 22px rgba(243,217,147,0.18);
         }
       `}</style>
  
@@ -780,7 +610,7 @@ export default function Home(): React.JSX.Element {
                     ))}
                   </div>
  
-                  {/* Line 2 — gold text with ribbon-synced shine */}
+                  {/* Line 2 — gold text */}
                   <div
                     ref={line2Ref}
                     className="overflow-hidden py-1 [perspective:900px] flex flex-wrap justify-center gap-x-3 sm:gap-x-4"
@@ -788,7 +618,7 @@ export default function Home(): React.JSX.Element {
                     {["Measurable", "Business"].map((word, i) => (
                       <span
                         key={i}
-                        className="hero-word-anim mfa-shine-text inline-block will-change-[transform,opacity,filter]"
+                        className="hero-word-anim inline-block bg-[linear-gradient(180deg,#F6E3A8_0%,#E5C77A_45%,#C99A3B_100%)] bg-clip-text text-transparent will-change-[transform,opacity,filter]"
                       >
                         {word}
                       </span>
@@ -799,41 +629,6 @@ export default function Home(): React.JSX.Element {
                   <div ref={line3Ref} className="mt-1 flex items-center justify-center">
                     <LayoutTextFlip words={DYNAMIC_KEYWORDS} duration={3000} />
                   </div>
- 
-                  {/* ===== GOLDEN RIBBON SWEEP OVERLAY ===== */}
-                  <div
-                    ref={ribbonWrapRef}
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[6%] h-[88%] w-[130vw] max-w-[1600px] z-10 mix-blend-screen"
-                  >
-                    {/* Soft blurred glow */}
-                    <svg
-                      className="absolute inset-0 w-full h-full overflow-visible"
-                      viewBox="0 0 1000 300"
-                      preserveAspectRatio="none"
-                      style={{ filter: "blur(10px)" }}
-                    >
-                      <RibbonLayer data={RIBBON_GLOW} path={RIBBON_PATH_A} />
-                    </svg>
-                    {/* Crisp ribbon strands */}
-                    <svg
-                      className="absolute inset-0 w-full h-full overflow-visible"
-                      viewBox="0 0 1000 300"
-                      preserveAspectRatio="none"
-                      style={{ filter: "drop-shadow(0 0 6px rgba(243,217,147,0.85))" }}
-                    >
-                      <RibbonLayer data={RIBBON_CORE} path={RIBBON_PATH_A} pathRef={ribbonPathRef} />
-                      <RibbonLayer data={RIBBON_STRAND} path={RIBBON_PATH_B} />
-                    </svg>
-                    {/* Sparkle trail pool */}
-                    {Array.from({ length: RIBBON_PARTICLE_COUNT }).map((_, i) => (
-                      <span
-                        key={i}
-                        data-spark
-                        className="absolute left-0 top-0 -ml-[1.5px] -mt-[1.5px] w-[3px] h-[3px] rounded-full bg-[#FFE9A8] opacity-0 shadow-[0_0_8px_2px_rgba(243,217,147,0.85)]"
-                      />
-                    ))}
-                  </div>
                 </h1>
  
                 {/* Meta Ads & Google Ads cards with travelling border beams */}
@@ -842,10 +637,9 @@ export default function Home(): React.JSX.Element {
                   className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full max-w-md sm:max-w-[560px] mx-auto mb-12"
                 >
                   <NextLink
-                    ref={metaCardRef}
                     href="#meta-ads"
                     onClick={lenisJump("meta-ads")}
-                    className="mfa-ribbon-card relative overflow-hidden w-full sm:flex-1 flex items-center gap-3.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(14,14,20,0.82)_55%,rgba(0,129,251,0.07)_100%)] backdrop-blur-xl border border-[rgba(229,199,122,0.22)] hover:border-[rgba(243,217,147,0.65)] shadow-[0_14px_35px_rgba(0,0,0,0.65),0_0_22px_rgba(229,199,122,0.12),inset_0_1px_0_rgba(255,255,255,0.16)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.8),0_0_28px_rgba(0,129,251,0.22)] transition-[transform,box-shadow,border-color] duration-300 group hover:-translate-y-1.5 cursor-pointer"
+                    className="relative overflow-hidden w-full sm:flex-1 flex items-center gap-3.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(14,14,20,0.82)_55%,rgba(0,129,251,0.07)_100%)] backdrop-blur-xl border border-[rgba(229,199,122,0.22)] hover:border-[rgba(243,217,147,0.65)] shadow-[0_14px_35px_rgba(0,0,0,0.65),0_0_22px_rgba(229,199,122,0.12),inset_0_1px_0_rgba(255,255,255,0.16)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.8),0_0_28px_rgba(0,129,251,0.22)] transition-[transform,box-shadow,border-color] duration-300 group hover:-translate-y-1.5 cursor-pointer"
                   >
                     <BorderBeam color="#F3D993" duration={3} />
                     <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#0081FB]/25 via-[#0064E0]/10 to-[#121218] border border-[rgba(0,129,251,0.4)] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:border-[#0081FB] transition-all p-2">
@@ -867,10 +661,9 @@ export default function Home(): React.JSX.Element {
                   </NextLink>
  
                   <NextLink
-                    ref={googleCardRef}
                     href="#google-ads"
                     onClick={lenisJump("google-ads")}
-                    className="mfa-ribbon-card relative overflow-hidden w-full sm:flex-1 flex items-center gap-3.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(14,14,20,0.82)_55%,rgba(251,188,4,0.07)_100%)] backdrop-blur-xl border border-[rgba(229,199,122,0.22)] hover:border-[rgba(243,217,147,0.65)] shadow-[0_14px_35px_rgba(0,0,0,0.65),0_0_22px_rgba(94,200,245,0.12),inset_0_1px_0_rgba(255,255,255,0.16)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.8),0_0_28px_rgba(212,175,55,0.22)] transition-[transform,box-shadow,border-color] duration-300 group hover:-translate-y-1.5 cursor-pointer"
+                    className="relative overflow-hidden w-full sm:flex-1 flex items-center gap-3.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(14,14,20,0.82)_55%,rgba(251,188,4,0.07)_100%)] backdrop-blur-xl border border-[rgba(229,199,122,0.22)] hover:border-[rgba(243,217,147,0.65)] shadow-[0_14px_35px_rgba(0,0,0,0.65),0_0_22px_rgba(94,200,245,0.12),inset_0_1px_0_rgba(255,255,255,0.16)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.8),0_0_28px_rgba(212,175,55,0.22)] transition-[transform,box-shadow,border-color] duration-300 group hover:-translate-y-1.5 cursor-pointer"
                   >
                     <BorderBeam color="#6FD3FF" duration={3} delay={-0.4} />
                     <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#4285F4]/25 via-[#FBBC04]/10 to-[#121218] border border-[rgba(66,133,244,0.4)] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:border-[#4285F4] transition-all p-2">

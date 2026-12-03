@@ -190,11 +190,18 @@ export default function ClientShell({ children }: { children: ReactNode }) {
     };
 
     gsap.ticker.add(update);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
     ScrollTrigger.refresh();
 
+    let loadRefreshTimer: ReturnType<typeof setTimeout> | null = null;
     const onLoadRefresh = () => {
-      ScrollTrigger.refresh();
+      if (document.body.style.overflow === "hidden") {
+        loadRefreshTimer = setTimeout(() => {
+          ScrollTrigger.refresh();
+        }, 2200);
+      } else {
+        ScrollTrigger.refresh();
+      }
     };
     window.addEventListener("load", onLoadRefresh);
 
@@ -202,6 +209,7 @@ export default function ClientShell({ children }: { children: ReactNode }) {
     lenis.scrollTo(0, { immediate: true });
 
     return () => {
+      if (loadRefreshTimer) clearTimeout(loadRefreshTimer);
       window.removeEventListener("load", onLoadRefresh);
       gsap.ticker.remove(update);
       lenis.destroy();
