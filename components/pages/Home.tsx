@@ -569,12 +569,12 @@ export default function Home(): React.JSX.Element {
                   {/* Line 3 */}
                   <div ref={line3Ref} className="mt-2 flex items-center justify-center">
                     <PointerHighlight
-                      rectangleClassName="bg-[#1A1814]/95 border-[#D4AF37]/55 rounded-lg"
+                      rectangleClassName="bg-transparent border-[#E5C77A]/70 rounded-lg"
                       pointerClassName="h-5 w-5 text-yellow-500"
                       delay={2.7}
                     >
                       <span className="relative z-10 inline-block px-3.5 py-0.5 bg-[linear-gradient(180deg,#FFF8DC_0%,#F3D993_35%,#D4AF37_75%,#AA7C11_100%)] bg-clip-text text-transparent">
-                        Growth.
+                        Growth
                       </span>
                     </PointerHighlight>
                   </div>
