@@ -7,17 +7,19 @@ const BRAND_CHARS = "AdyGuru".split("");
 
 export default function Preloader(): React.JSX.Element {
   const introRef = useRef<HTMLDivElement>(null);
+  const shutterGroupRef = useRef<HTMLDivElement>(null);
   const progressLineRef = useRef<HTMLDivElement>(null);
   const logoContainerRef = useRef<HTMLDivElement>(null);
   const ambientOrbRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const intro = introRef.current;
+    const shutterGroup = shutterGroupRef.current;
     const progressLine = progressLineRef.current;
     const logoContainer = logoContainerRef.current;
     const ambientOrb = ambientOrbRef.current;
 
-    if (!intro || !progressLine || !logoContainer || !ambientOrb) return;
+    if (!intro || !shutterGroup || !progressLine || !logoContainer || !ambientOrb) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
@@ -25,8 +27,16 @@ export default function Preloader(): React.JSX.Element {
       return;
     }
 
-    const originalOverflow = document.body.style.overflow;
+    const isMobile = window.matchMedia("(max-width: 639px)").matches;
+    const originalBodyOverflow = document.body.style.overflow;
+    const originalHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    const restoreOverflow = () => {
+      document.body.style.overflow = originalBodyOverflow;
+      document.documentElement.style.overflow = originalHtmlOverflow;
+    };
 
     const ctx = gsap.context(() => {
       const charTracks = intro.querySelectorAll(".preloader-char-track");
@@ -36,13 +46,14 @@ export default function Preloader(): React.JSX.Element {
       gsap.set(progressLine, { scaleX: 0, transformOrigin: "left center", force3D: true });
       gsap.set(charMasks, { yPercent: 28, opacity: 0.25, force3D: true });
       gsap.set(ambientOrb, { scale: 0.92, opacity: 0.45, force3D: true });
+      gsap.set(shutterGroup, { yPercent: 0, force3D: true });
       gsap.set(shutters, { yPercent: 0, force3D: true });
 
       const tl = gsap.timeline({
         onComplete: () => {
           intro.style.display = "none";
-          document.body.style.overflow = originalOverflow;
-          gsap.set([intro, progressLine, logoContainer, ambientOrb, shutters], {
+          restoreOverflow();
+          gsap.set([intro, shutterGroup, progressLine, logoContainer, ambientOrb, shutters], {
             willChange: "auto",
           });
         },
@@ -149,30 +160,45 @@ export default function Preloader(): React.JSX.Element {
           1.84
         );
 
-      // 7. Smooth 5-column curtain reveal & unlock scroll (synced with Home CONTENT_AT = 2.05)
+      // 7. Curtain reveal & unlock scroll (synced with Home CONTENT_AT = 2.05)
+      // Mobile: single seamless full-screen upward slide; Desktop: 5-column staggered shutter reveal
       tl.call(
         () => {
-          document.body.style.overflow = originalOverflow;
+          restoreOverflow();
         },
         [],
         2.05
-      ).to(
-        shutters,
-        {
-          yPercent: -102,
-          duration: 0.78,
-          stagger: {
-            each: 0.05,
-            from: "edges",
-          },
-          ease: "power3.inOut",
-        },
-        2.05
       );
+
+      if (isMobile) {
+        tl.to(
+          shutterGroup,
+          {
+            yPercent: -102,
+            duration: 0.72,
+            ease: "power3.inOut",
+          },
+          2.05
+        );
+      } else {
+        tl.to(
+          shutters,
+          {
+            yPercent: -102,
+            duration: 0.78,
+            stagger: {
+              each: 0.05,
+              from: "edges",
+            },
+            ease: "power3.inOut",
+          },
+          2.05
+        );
+      }
     }, introRef);
 
     return () => {
-      document.body.style.overflow = originalOverflow;
+      restoreOverflow();
       ctx.revert();
     };
   }, []);
@@ -183,12 +209,15 @@ export default function Preloader(): React.JSX.Element {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-transparent"
     >
-      {/* Seamless 5-Column Vertical Shutters */}
-      <div className="absolute inset-0 grid grid-cols-5 w-full h-full pointer-events-none">
+      {/* Seamless 5-Column Vertical Shutters (slides as one sheet on mobile) */}
+      <div
+        ref={shutterGroupRef}
+        className="absolute inset-0 grid grid-cols-5 w-full h-full pointer-events-none will-change-transform"
+      >
         {[0, 1, 2, 3, 4].map((col) => (
           <div
             key={col}
-            className="preloader-shutter relative h-full w-full bg-[#050507] -ml-[1px] first:ml-0 will-change-transform"
+            className="preloader-shutter relative h-full w-[calc(100%+1px)] bg-[#050507] will-change-transform"
           >
             <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent" />
           </div>
@@ -198,16 +227,16 @@ export default function Preloader(): React.JSX.Element {
       {/* Ambient Champagne-Gold Stage Glow */}
       <div
         ref={ambientOrbRef}
-        className="absolute w-[34rem] h-[20rem] rounded-full opacity-45 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.13)_0%,rgba(169,130,54,0.04)_45%,transparent_75%)] pointer-events-none will-change-transform"
+        className="absolute w-[20rem] h-[12rem] sm:w-[34rem] sm:h-[20rem] rounded-full opacity-45 bg-[radial-gradient(ellipse_at_center,rgba(212,175,55,0.13)_0%,rgba(169,130,54,0.04)_45%,transparent_75%)] pointer-events-none will-change-transform"
       />
 
       {/* Centered "AdyGuru" Kinetic Scroll Stage */}
       <div
         ref={logoContainerRef}
-        className="relative z-10 flex flex-col items-center justify-center px-6 will-change-transform"
+        className="relative z-10 flex flex-col items-center justify-center w-full max-w-full px-4 sm:px-6 will-change-transform"
       >
-        <div className="overflow-hidden">
-          <p className="text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] font-extrabold tracking-[-0.03em] leading-none flex items-center select-none">
+        <div className="overflow-hidden max-w-full">
+          <p className="text-[clamp(2.5rem,12.5vw,3rem)] sm:text-7xl md:text-8xl lg:text-[6.5rem] font-extrabold tracking-[-0.03em] leading-none flex items-center justify-center select-none">
             {BRAND_CHARS.map((char, idx) => {
               const isGold = idx >= 3;
 
@@ -260,7 +289,7 @@ export default function Preloader(): React.JSX.Element {
         </div>
 
         {/* Precision Champagne-Gold Laser Progress Filament */}
-        <div className="relative mt-2 w-full max-w-[240px] sm:max-w-[340px] md:max-w-[420px] h-[2px] bg-white/[0.06] rounded-full overflow-hidden">
+        <div className="relative mt-2.5 sm:mt-2 w-full max-w-[220px] sm:max-w-[340px] md:max-w-[420px] h-[2px] bg-white/[0.06] rounded-full overflow-hidden">
           <div
             ref={progressLineRef}
             className="absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-[#D4AF37]/40 via-[#F3D993] to-[#FFF5C0] rounded-full shadow-[0_0_12px_rgba(212,175,55,0.7)] will-change-transform"

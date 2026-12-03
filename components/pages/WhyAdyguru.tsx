@@ -458,6 +458,7 @@ function WhyCardsDeck({
     isTablet: false,
   });
   const containerRef = useRef<HTMLDivElement>(null);
+  const mobileCardRefs = useRef<Array<HTMLDivElement | null>>([]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -547,7 +548,16 @@ function WhyCardsDeck({
             <button
               key={item.num}
               type="button"
-              onClick={() => setActiveIndex(isSelected ? null : idx)}
+              onClick={() => {
+                const next = isSelected ? null : idx;
+                setActiveIndex(next);
+                if (layout.isMobile && next !== null) {
+                  mobileCardRefs.current[idx]?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center",
+                  });
+                }
+              }}
               className={cn(
                 "px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 border cursor-pointer flex items-center gap-1.5",
                 isSelected
@@ -562,8 +572,77 @@ function WhyCardsDeck({
         })}
       </div>
 
-      {/* Interactive Fanned Cards Stage */}
-      <motion.div
+      {/* Mobile: Separate Full-Width Cards with Smooth Scroll Reveal */}
+      {layout.isMobile ? (
+        <div className="flex flex-col gap-4 w-full">
+          {items.map((item, index) => {
+            const cfg = CARD_CONFIGS[index % CARD_CONFIGS.length];
+            const isSelected = activeIndex === index;
+            return (
+              <motion.div
+                key={item.num}
+                ref={(el) => {
+                  mobileCardRefs.current[index] = el;
+                }}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className={cn(
+                  "relative flex flex-col overflow-hidden rounded-2xl border p-4 text-left shadow-xl shadow-black/75 backdrop-blur-xl transition-colors",
+                  cfg.surface,
+                  isSelected && "border-[#D4AF37]/75 shadow-[0_20px_50px_-15px_rgba(212,175,55,0.28)]"
+                )}
+              >
+                <div
+                  className={cn(
+                    "pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b opacity-80",
+                    cfg.glow
+                  )}
+                />
+
+                <div className="relative w-full h-44 overflow-hidden rounded-xl border border-white/10 shrink-0">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/45 via-transparent to-transparent" />
+                </div>
+
+                <div className="relative z-10 mt-3.5 flex flex-col">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#D4AF37] mb-1">
+                    {item.num} &middot; {item.tabLabel}
+                  </span>
+
+                  <h3 className="font-extrabold tracking-tight text-white text-lg leading-snug">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-2 text-[13px] text-[#C2C2CC] leading-relaxed">
+                    {item.description}
+                  </p>
+
+                  <div className="mt-3.5 grid grid-cols-1 gap-2">
+                    <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#0A0A0E] border border-white/[0.08] text-[11px] text-[#8E8E98]">
+                      <Minus className="w-3.5 h-3.5 text-[#71717A] shrink-0" />
+                      <span>{item.traditional}</span>
+                    </div>
+                    <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[rgba(212,175,55,0.1)] border border-[rgba(212,175,55,0.38)] text-[11px] font-semibold text-white">
+                      <Check className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                      <span>{item.adyguru}</span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      ) : (
+        /* Tablet & Desktop: Interactive Fanned Cards Stage */
+        <motion.div
         ref={containerRef}
         onClick={() => setActiveIndex(null)}
         animate={{
@@ -768,7 +847,8 @@ function WhyCardsDeck({
             </motion.div>
           );
         })}
-      </motion.div>
+        </motion.div>
+      )}
     </div>
   );
 }
@@ -914,7 +994,7 @@ export default function WhyAdyguru(): React.JSX.Element {
         scrollDistance={1.35}
         holdDistance={0}
         startOffset={0.58}
-        smoothing={0.28}
+        smoothing={0.08}
         overlayScrim={0}
         className="-mt-[26vh] pointer-events-none bg-transparent"
         frameClassName="bg-transparent"
@@ -951,7 +1031,7 @@ export default function WhyAdyguru(): React.JSX.Element {
         </div>
       </ScrollExpand>
 
-      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 -mt-[28vh] sm:-mt-[32vh] pb-8 sm:pb-12 relative z-10">
+      <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 -mt-[34vh] sm:-mt-[32vh] pb-8 sm:pb-12 relative z-10">
         <div className="max-w-6xl mx-auto">
           <WhyCardsDeck items={WHY_CARDS} />
 

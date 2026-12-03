@@ -12,13 +12,13 @@ import {
   useTransform,
   useReducedMotion,
 } from "framer-motion";
-import { 
-  Clock, 
-  Mail, 
-  Phone, 
-  X, 
-  Menu, 
-  ArrowUpRight
+import {
+  Clock,
+  Mail,
+  Phone,
+  X,
+  Menu,
+  ArrowUpRight,
 } from "lucide-react";
 
 function cn(...inputs: Array<string | undefined | null | false>): string {
@@ -247,14 +247,14 @@ function LinkedInIcon({ className = "w-3.5 h-3.5" }: SocialIconProps): React.JSX
 }
 
 // Rolling label — current label masks upward, a duplicate rolls in on hover
-export function RollingLabel({ 
-  label, 
-  isActive = false, 
+export function RollingLabel({
+  label,
+  isActive = false,
   baseClass = "text-[#F8F8FA] group-hover:text-[#F3D993]",
-  hoverClass = "text-[#F3D993]" 
-}: { 
-  label: string; 
-  isActive?: boolean; 
+  hoverClass = "text-[#F3D993]",
+}: {
+  label: string;
+  isActive?: boolean;
   baseClass?: string;
   hoverClass?: string;
 }): React.JSX.Element {
@@ -282,6 +282,13 @@ const NAV_LINKS = [
   { name: "Faq", id: "faq" },
 ] as const;
 
+const SOCIAL_LINKS = [
+  { href: "https://in.linkedin.com/company/adyguru", label: "LinkedIn", Icon: LinkedInIcon },
+  { href: "https://www.facebook.com/AdyguruIndia", label: "X (Twitter)", Icon: TwitterXIcon },
+  { href: "https://instagram.com", label: "Instagram", Icon: InstagramIcon },
+  { href: "https://www.facebook.com/AdyguruIndia", label: "Facebook", Icon: FacebookIcon },
+] as const;
+
 export default function Navbar(): React.JSX.Element {
   const [activeSection, setActiveSection] = useState<string>("home");
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
@@ -306,7 +313,8 @@ export default function Navbar(): React.JSX.Element {
     const element = document.getElementById(targetId);
     if (!element) return;
 
-    const navbarHeight = 85;
+    const navbarHeight =
+      typeof window !== "undefined" && window.innerWidth < 640 ? 74 : 85;
     const targetY =
       targetId === "home"
         ? 0
@@ -373,7 +381,7 @@ export default function Navbar(): React.JSX.Element {
       { id: "why-adyguru", navId: "why-adyguru" },
       { id: "blog", navId: "why-adyguru" },
       { id: "contact", navId: "contact" },
-      { id: "faq", navId: "faq" }
+      { id: "faq", navId: "faq" },
     ];
 
     const handleScroll = () => {
@@ -424,7 +432,7 @@ export default function Navbar(): React.JSX.Element {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    
+
     // Also bind to Lenis scroll event if available
     const lenisInstance = (window as any).__lenis;
     if (lenisInstance) {
@@ -444,15 +452,38 @@ export default function Navbar(): React.JSX.Element {
     };
   }, []);
 
-  // Lock body scroll when mobile menu is open
+  // Lock body & Lenis scroll when mobile menu is open, close on Escape or desktop resize
   useEffect(() => {
+    const lenis = typeof window !== "undefined" ? (window as any).__lenis : null;
+
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
+      lenis?.stop?.();
     } else {
       document.body.style.overflow = "unset";
+      lenis?.start?.();
     }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 1024 && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("resize", handleResize);
+
     return () => {
       document.body.style.overflow = "unset";
+      lenis?.start?.();
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("resize", handleResize);
     };
   }, [mobileMenuOpen]);
 
@@ -472,7 +503,7 @@ export default function Navbar(): React.JSX.Element {
               transition={{
                 height: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
                 opacity: { duration: 0.45, ease: "easeInOut" },
-                y: { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
+                y: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
               }}
               className="w-full bg-[#050507]/95 backdrop-blur-xl border-b border-[#E5C77A]/15 relative overflow-hidden"
             >
@@ -482,18 +513,18 @@ export default function Navbar(): React.JSX.Element {
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-[1px] bg-gradient-to-r from-transparent via-[#E5C77A]/40 to-transparent"
               />
 
-              <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-2">
-                <div className="max-w-6xl mx-auto px-1">
-                  <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-[#E4E4EC]">
-                    {/* Left Info: Opening Hours & Email */}
-                    <div className="flex items-center gap-3 sm:gap-5 flex-wrap justify-center sm:justify-start">
-                      <div className="flex items-center gap-2">
-                        <span className="relative flex h-2 w-2">
+              <div className="w-full px-3 sm:px-8 lg:px-12 xl:px-16 py-1.5 sm:py-2">
+                <div className="max-w-6xl mx-auto px-0.5 sm:px-1">
+                  <div className="flex items-center justify-center sm:justify-between gap-2 text-[11px] sm:text-xs text-[#E4E4EC]">
+                    {/* Left Info: Opening Hours & Email (Mobile shows only time) */}
+                    <div className="flex items-center gap-3 sm:gap-5 justify-center sm:justify-start min-w-0">
+                      <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                        <span className="relative flex h-2 w-2 shrink-0">
                           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E5C77A] opacity-75" />
                           <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E5C77A]" />
                         </span>
                         <Clock className="w-3.5 h-3.5 text-[#E5C77A] shrink-0" />
-                        <span className="font-medium tracking-wide">
+                        <span className="font-medium tracking-wide truncate">
                           <span className="text-[#9E9EAE]">Opening Hour:</span>{" "}
                           <span className="text-[#F5F5F7]">Mon - Sat 9:00am &ndash; 6:00pm EST</span>
                         </span>
@@ -512,8 +543,8 @@ export default function Navbar(): React.JSX.Element {
                       </div>
                     </div>
 
-                    {/* Right Info: Hot Line & Social Links */}
-                    <div className="flex items-center gap-4 sm:gap-5">
+                    {/* Right Info: Hot Line & Social Links (Desktop/Tablet only) */}
+                    <div className="hidden sm:flex items-center gap-4 sm:gap-5 shrink-0">
                       <div className="flex items-center gap-1.5 font-medium">
                         <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#E5C77A]/10 border border-[#E5C77A]/30">
                           <Phone className="w-2.5 h-2.5 text-[#E5C77A] shrink-0" />
@@ -532,12 +563,7 @@ export default function Navbar(): React.JSX.Element {
                           Follow Us On:
                         </span>
                         <div className="flex items-center gap-1.5 text-[#E4E4EC]">
-                          {[
-                            { href: "https://in.linkedin.com/company/adyguru", label: "LinkedIn", Icon: LinkedInIcon },
-                            { href: "https://www.facebook.com/AdyguruIndia", label: "X (Twitter)", Icon: TwitterXIcon },
-                            { href: "https://instagram.com", label: "Instagram", Icon: InstagramIcon },
-                            { href: "https://www.facebook.com/AdyguruIndia", label: "Facebook", Icon: FacebookIcon },
-                          ].map(({ href, label, Icon }) => (
+                          {SOCIAL_LINKS.map(({ href, label, Icon }) => (
                             <a
                               key={label}
                               href={href}
@@ -562,10 +588,10 @@ export default function Navbar(): React.JSX.Element {
         {/* =================================================================
             2. MAIN NAVIGATION BAR (Floating Luxury Obsidian & Gold Capsule)
             ================================================================= */}
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 pt-2.5 pb-2">
+        <div className="w-full px-3 sm:px-8 lg:px-12 xl:px-16 pt-2 sm:pt-2.5 pb-1.5 sm:pb-2">
           <div className="max-w-6xl mx-auto">
             <div
-              className={`relative rounded-2xl md:rounded-full px-3 sm:px-4 py-2 transition-all duration-500 flex items-center justify-between ${
+              className={`relative rounded-full px-3 sm:px-4 py-1.5 sm:py-2 transition-all duration-500 flex items-center justify-between ${
                 isScrolled
                   ? "bg-[#08080C]/90 backdrop-blur-2xl border border-[#E5C77A]/40 shadow-[0_24px_60px_rgba(0,0,0,0.92),0_0_35px_rgba(212,175,55,0.16),inset_0_1px_0_rgba(255,244,214,0.22)]"
                   : "bg-[#0C0C12]/85 backdrop-blur-2xl border border-[#E5C77A]/25 shadow-[0_18px_45px_rgba(0,0,0,0.8),0_0_28px_rgba(212,175,55,0.1),inset_0_1px_0_rgba(255,244,214,0.15)]"
@@ -574,12 +600,12 @@ export default function Navbar(): React.JSX.Element {
               {/* Top specular gold reflection line */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-12 right-12 h-[1px] bg-gradient-to-r from-transparent via-[#FFF0C2]/60 to-transparent"
+                className="pointer-events-none absolute top-0 left-8 sm:left-12 right-8 sm:right-12 h-[1px] bg-gradient-to-r from-transparent via-[#FFF0C2]/60 to-transparent"
               />
               {/* Bottom ambient gold rim light */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 left-24 right-24 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/35 to-transparent"
+                className="pointer-events-none absolute bottom-0 left-14 sm:left-24 right-14 sm:right-24 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/35 to-transparent"
               />
 
               {/* LEFT: Brand Logo */}
@@ -587,7 +613,7 @@ export default function Navbar(): React.JSX.Element {
                 <a
                   href="#home"
                   onClick={(e) => scrollToSection(e, "home")}
-                  className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none cursor-pointer"
+                  className="flex items-center gap-2 sm:gap-3 group focus:outline-none cursor-pointer"
                   aria-label="AdyGuru Home"
                 >
                   <div className="relative flex items-center justify-center">
@@ -598,10 +624,10 @@ export default function Navbar(): React.JSX.Element {
                       width={56}
                       height={56}
                       priority
-                      className="relative h-9 sm:h-11 w-auto object-contain transition-all duration-300 group-hover:scale-105 group-hover:brightness-110 drop-shadow-[0_2px_12px_rgba(229,199,122,0.35)]"
+                      className="relative h-8 sm:h-11 w-auto object-contain transition-all duration-300 group-hover:scale-105 group-hover:brightness-110 drop-shadow-[0_2px_12px_rgba(229,199,122,0.35)]"
                     />
                   </div>
-                  <span className="text-xl sm:text-2xl font-extrabold tracking-tight gold-gradient-text transition-all duration-300 group-hover:brightness-110">
+                  <span className="text-lg sm:text-2xl font-extrabold tracking-tight gold-gradient-text transition-all duration-300 group-hover:brightness-110">
                     AdyGuru
                   </span>
                 </a>
@@ -646,7 +672,7 @@ export default function Navbar(): React.JSX.Element {
               </nav>
 
               {/* RIGHT: Aceternity NoiseBackground "Get Started" Button & Mobile Toggle */}
-              <div className="flex items-center gap-2.5 relative z-10">
+              <div className="flex items-center gap-2 sm:gap-2.5 relative z-10">
                 <NoiseBackground
                   containerClassName="hidden sm:block w-fit p-[3px] rounded-full"
                   gradientColors={[
@@ -672,7 +698,9 @@ export default function Navbar(): React.JSX.Element {
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                  className="lg:hidden relative w-11 h-11 rounded-full bg-[#121110] border border-[#E5C77A]/40 flex items-center justify-center text-[#F3D993] hover:text-white hover:border-[#F3D993] shadow-[0_0_15px_rgba(212,175,55,0.18)] transition-all"
+                  aria-expanded={mobileMenuOpen}
+                  aria-controls="mobile-nav-drawer"
+                  className="lg:hidden relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#121110] border border-[#E5C77A]/40 flex items-center justify-center text-[#F3D993] hover:text-white hover:border-[#F3D993] active:scale-95 shadow-[0_0_15px_rgba(212,175,55,0.18)] transition-all touch-manipulation"
                   aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
                 >
                   {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -689,16 +717,17 @@ export default function Navbar(): React.JSX.Element {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
+            id="mobile-nav-drawer"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 bg-[#050507]/98 backdrop-blur-2xl flex flex-col pt-28 pb-8 px-6 sm:px-8 lg:hidden overflow-y-auto"
+            className="fixed inset-0 z-40 bg-[#050507]/98 backdrop-blur-2xl flex flex-col pt-28 sm:pt-32 pb-8 px-4 sm:px-8 lg:hidden overflow-y-auto overscroll-contain"
           >
             {/* Ambient Gold Spotlight */}
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-40 bg-[radial-gradient(circle,_rgba(212,175,55,0.22),_transparent_70%)] pointer-events-none" />
 
-            <div className="flex flex-col gap-2.5 my-auto max-w-md w-full mx-auto">
+            <div className="flex flex-col gap-2 sm:gap-2.5 my-auto max-w-md w-full mx-auto py-2">
               {NAV_LINKS.map((link, idx) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -711,7 +740,7 @@ export default function Navbar(): React.JSX.Element {
                     <a
                       href={`#${link.id}`}
                       onClick={(e) => scrollToSection(e, link.id)}
-                      className={`flex items-center justify-between px-5 py-3.5 rounded-2xl border text-base font-bold transition-all cursor-pointer group ${
+                      className={`flex items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl border text-[15px] sm:text-base font-bold transition-all active:scale-[0.99] cursor-pointer group ${
                         isActive
                           ? "bg-gradient-to-r from-[#1D1911] to-[#121117] border-[#E5C77A] text-[#F3D993] shadow-[0_0_24px_rgba(212,175,55,0.2)]"
                           : "bg-[#0C0C12]/90 border-[#E5C77A]/15 text-[#F8F8FA] hover:text-[#F3D993] hover:border-[#E5C77A]/40"
@@ -742,7 +771,7 @@ export default function Navbar(): React.JSX.Element {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="pt-5"
+                className="pt-3 sm:pt-5"
               >
                 <NoiseBackground
                   containerClassName="w-full p-[3px] rounded-full"
@@ -764,26 +793,46 @@ export default function Navbar(): React.JSX.Element {
                 </NoiseBackground>
               </motion.div>
 
-              {/* Mobile Contact Info Strip */}
+              {/* Mobile Contact & Social Info Strip */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.38 }}
-                className="mt-6 pt-5 border-t border-[#E5C77A]/15 flex flex-col gap-2 text-xs text-[#B8B8C4]"
+                className="mt-4 sm:mt-6 pt-4 sm:pt-5 border-t border-[#E5C77A]/15 flex flex-col gap-3 text-xs text-[#B8B8C4]"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <span className="flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-[#E5C77A]" />
+                    <Phone className="w-3.5 h-3.5 text-[#E5C77A] shrink-0" />
                     <a href="tel:+918003850652" className="text-[#F5F5F7] font-mono">
                       +91 8003850652
                     </a>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <Mail className="w-3.5 h-3.5 text-[#E5C77A]" />
+                    <Mail className="w-3.5 h-3.5 text-[#E5C77A] shrink-0" />
                     <a href="mailto:info@adyguru.com" className="text-[#F5F5F7]">
                       info@adyguru.com
                     </a>
                   </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3 pt-1">
+                  <span className="text-[11px] uppercase tracking-[0.15em] text-[#8E8E9E] font-semibold">
+                    Follow Us
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+                      <a
+                        key={label}
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={label}
+                        className="w-8 h-8 rounded-full bg-[#121218] border border-[#E5C77A]/25 flex items-center justify-center text-[#E4E4EC] hover:text-[#070709] hover:bg-[#E5C77A] hover:border-[#FFF2C8] active:scale-95 transition-all duration-200"
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </motion.div>
             </div>

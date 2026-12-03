@@ -141,14 +141,14 @@ function HeroMarquee(): React.JSX.Element {
       {HERO_PILLARS.map((item, idx) => {
         const Icon = item.icon;
         return (
-          <div key={`${prefix}-${idx}`} className="flex items-center gap-3.5 px-6 sm:px-8 py-2.5 shrink-0">
-            <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[linear-gradient(135deg,rgba(243,217,147,0.16)_0%,rgba(212,175,55,0.06)_100%)] border border-[rgba(229,199,122,0.38)] flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.45)] shrink-0">
-              <Icon className="w-5 h-5 text-[#F3D993]" />
+          <div key={`${prefix}-${idx}`} className="flex items-center gap-2.5 sm:gap-3.5 px-4 sm:px-8 py-2 sm:py-2.5 shrink-0">
+            <span className="w-8 h-8 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl bg-[linear-gradient(135deg,rgba(243,217,147,0.16)_0%,rgba(212,175,55,0.06)_100%)] border border-[rgba(229,199,122,0.38)] flex items-center justify-center shadow-[0_6px_18px_rgba(0,0,0,0.45)] shrink-0">
+              <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#F3D993]" />
             </span>
-            <span className="text-base sm:text-lg md:text-xl font-bold tracking-tight text-[#F5F5F8] whitespace-nowrap">
+            <span className="text-sm sm:text-lg md:text-xl font-bold tracking-tight text-[#F5F5F8] whitespace-nowrap">
               {item.label}
             </span>
-            <span className="ml-4 sm:ml-6 w-1.5 h-1.5 rounded-full bg-[#D4AF37]/60 shrink-0" />
+            <span className="ml-3 sm:ml-6 w-1.5 h-1.5 rounded-full bg-[#D4AF37]/60 shrink-0" />
           </div>
         );
       })}
@@ -156,7 +156,7 @@ function HeroMarquee(): React.JSX.Element {
   );
  
   return (
-    <div className="w-full overflow-hidden bg-transparent pb-6 border-b border-[rgba(229,199,122,0.18)] [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+    <div className="w-full overflow-hidden bg-transparent pb-3 sm:pb-6 border-b border-[rgba(229,199,122,0.18)] [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
       <div ref={trackRef} className="flex w-max flex-nowrap items-center will-change-transform">
         {renderGroup("a")}
         {renderGroup("b", true)}
@@ -192,10 +192,11 @@ export default function Home(): React.JSX.Element {
   const trustRef = useRef<HTMLDivElement>(null);
   const dashboardRef = useRef<HTMLDivElement>(null);
  
-  // Scroll-driven 3D perspective & scale reveal on Hero Video Card
+  // Scroll-driven 3D perspective & scale reveal on Hero Video Card (desktop only)
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
+    const isDesktop = window.matchMedia("(min-width: 640px)").matches;
+    if (prefersReducedMotion || !isDesktop) return;
  
     const ctx = gsap.context(() => {
       if (heroRef.current) {
@@ -373,10 +374,10 @@ export default function Home(): React.JSX.Element {
         }
       `}</style>
  
-      <section ref={heroRef} className="relative min-h-[94vh] flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative min-h-0 sm:min-h-[94vh] flex items-center justify-center overflow-hidden">
         <div
           ref={bgClipRef}
-          className="relative w-full flex flex-col items-center justify-center pt-32 sm:pt-36 md:pt-40 pb-10 sm:pb-14 md:pb-16 overflow-hidden will-change-[clip-path]"
+          className="relative w-full flex flex-col items-center justify-center pt-[6.75rem] sm:pt-36 md:pt-40 pb-6 sm:pb-14 md:pb-16 overflow-hidden will-change-[clip-path]"
         >
           {/* ANIMATED BACKGROUND LAYERS */}
           <div
@@ -448,7 +449,7 @@ export default function Home(): React.JSX.Element {
                 {/* Eyebrow Badge — Bespoke Architectural Luxury Crest (Same Size & Content, No Generic Icons) */}
                 <div
                   ref={badgeRef}
-                  className="group relative overflow-hidden inline-flex items-center gap-2.5 px-4.5 py-2 rounded-full bg-[#07070B]/90 backdrop-blur-2xl border border-[#E5C77A]/40 shadow-[0_14px_38px_rgba(0,0,0,0.85),0_0_26px_rgba(212,175,55,0.16),inset_0_1px_0_rgba(255,248,220,0.32),inset_0_-1px_0_rgba(212,175,55,0.2)] mb-6"
+                  className="group relative overflow-hidden inline-flex items-center justify-center max-w-full gap-1.5 sm:gap-2.5 px-3.5 py-2.5 sm:px-5 sm:py-2.5 rounded-full bg-[#07070B]/90 backdrop-blur-2xl border border-[#E5C77A]/40 shadow-[0_14px_38px_rgba(0,0,0,0.85),0_0_26px_rgba(212,175,55,0.16),inset_0_1px_0_rgba(255,248,220,0.32),inset_0_-1px_0_rgba(212,175,55,0.2)] mb-3.5 sm:mb-4"
                 >
                   {/* Travelling 360° Liquid Gold Rim Light */}
                   <span
@@ -478,8 +479,8 @@ export default function Home(): React.JSX.Element {
                   <span className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/60 to-transparent" />
 
                   {/* Left Bespoke Architectural Diamond Filigree (Handcrafted SVG, No Generic Icon) */}
-                  <span className="relative flex items-center" aria-hidden="true">
-                    <svg className="w-5 h-2.5 overflow-visible shrink-0" viewBox="0 0 22 10" fill="none">
+                  <span className="relative flex items-center shrink-0" aria-hidden="true">
+                    <svg className="w-3 h-2 sm:w-5 sm:h-2.5 overflow-visible shrink-0" viewBox="0 0 22 10" fill="none">
                       <line x1="0" y1="5" x2="10" y2="5" stroke="url(#mfa-crest-grad-l)" strokeWidth="1.2" strokeLinecap="round" />
                       <path
                         d="M15 0.8L19.2 5L15 9.2L10.8 5L15 0.8Z"
@@ -503,13 +504,13 @@ export default function Home(): React.JSX.Element {
                   </span>
 
                   {/* Exact Same Content & Font Size with Rich Metallic Gold Foil Depth */}
-                  <span className="relative z-10 text-xs uppercase tracking-[0.22em] font-bold bg-[linear-gradient(180deg,#FFFFFF_0%,#FFF4D0_38%,#E5C77A_78%,#C99A3B_100%)] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(229,199,122,0.38)]">
+                  <span className="relative z-10 text-[clamp(8.5px,2.4vw,10.5px)] sm:text-xs uppercase tracking-[0.08em] sm:tracking-[0.22em] font-bold leading-none whitespace-nowrap text-center bg-[linear-gradient(180deg,#FFFFFF_0%,#FFF4D0_38%,#E5C77A_78%,#C99A3B_100%)] bg-clip-text text-transparent drop-shadow-[0_2px_10px_rgba(229,199,122,0.38)]">
                     Top Performance Marketing Agency in Jaipur
                   </span>
 
                   {/* Right Bespoke Architectural Diamond Filigree */}
-                  <span className="relative flex items-center" aria-hidden="true">
-                    <svg className="w-5 h-2.5 overflow-visible shrink-0" viewBox="0 0 22 10" fill="none">
+                  <span className="relative flex items-center shrink-0" aria-hidden="true">
+                    <svg className="w-3 h-2 sm:w-5 sm:h-2.5 overflow-visible shrink-0" viewBox="0 0 22 10" fill="none">
                       <path
                         d="M7 0.8L11.2 5L7 9.2L2.8 5L7 0.8Z"
                         fill="url(#mfa-crest-dia)"
@@ -535,11 +536,11 @@ export default function Home(): React.JSX.Element {
                 </div>
  
                 {/* Headline */}
-                <h1 className="relative text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-extrabold tracking-tight text-[#FAFAFC] leading-[1.1] mb-8 drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]">
+                <h1 className="relative w-full text-[clamp(1.85rem,8.2vw,2.35rem)] sm:text-5xl md:text-6xl lg:text-[4.5rem] font-extrabold tracking-tight text-[#FAFAFC] leading-[1.12] sm:leading-[1.1] mb-5 sm:mb-8 drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]">
                   {/* Line 1 */}
                   <div
                     ref={line1Ref}
-                    className="overflow-hidden py-1 [perspective:900px] flex flex-wrap justify-center gap-x-3 sm:gap-x-4"
+                    className="overflow-hidden py-1 [perspective:900px] flex flex-wrap justify-center gap-x-2 sm:gap-x-4"
                   >
                     {["Turn", "Every", "Click", "Into"].map((word, i) => (
                       <span
@@ -554,7 +555,7 @@ export default function Home(): React.JSX.Element {
                   {/* Line 2 — gold text */}
                   <div
                     ref={line2Ref}
-                    className="overflow-hidden py-1 [perspective:900px] flex flex-wrap justify-center gap-x-3 sm:gap-x-4"
+                    className="overflow-hidden py-1 [perspective:900px] flex flex-wrap justify-center gap-x-2 sm:gap-x-4"
                   >
                     {["Measurable", "Business"].map((word, i) => (
                       <span
@@ -567,13 +568,13 @@ export default function Home(): React.JSX.Element {
                   </div>
  
                   {/* Line 3 */}
-                  <div ref={line3Ref} className="mt-2 flex items-center justify-center">
+                  <div ref={line3Ref} className="mt-1 flex items-center justify-center">
                     <PointerHighlight
                       rectangleClassName="bg-transparent border-[#E5C77A]/70 rounded-lg"
-                      pointerClassName="h-5 w-5 text-yellow-500"
+                      pointerClassName="h-4 w-4 sm:h-5 sm:w-5 text-yellow-500"
                       delay={2.7}
                     >
-                      <span className="relative z-10 inline-block px-3.5 py-0.5 bg-[linear-gradient(180deg,#FFF8DC_0%,#F3D993_35%,#D4AF37_75%,#AA7C11_100%)] bg-clip-text text-transparent">
+                      <span className="relative z-10 inline-block px-2.5 sm:px-3.5 py-0.5 bg-[linear-gradient(180deg,#FFF8DC_0%,#F3D993_35%,#D4AF37_75%,#AA7C11_100%)] bg-clip-text text-transparent">
                         Growth
                       </span>
                     </PointerHighlight>
@@ -583,19 +584,19 @@ export default function Home(): React.JSX.Element {
                 {/* Meta Ads & Google Ads cards with travelling border beams */}
                 <div
                   ref={cardsRef}
-                  className="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full max-w-md sm:max-w-[560px] mx-auto mb-12"
+                  className="mt-2 sm:mt-4 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-[268px] sm:max-w-[560px] mx-auto mb-6 sm:mb-12"
                 >
                   <NextLink
                     href="#meta-ads"
                     onClick={lenisJump("meta-ads")}
-                    className="relative overflow-hidden w-full sm:flex-1 flex items-center gap-3.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(14,14,20,0.82)_55%,rgba(0,129,251,0.07)_100%)] backdrop-blur-xl border border-[rgba(229,199,122,0.22)] hover:border-[rgba(243,217,147,0.65)] shadow-[0_14px_35px_rgba(0,0,0,0.65),0_0_22px_rgba(229,199,122,0.12),inset_0_1px_0_rgba(255,255,255,0.16)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.8),0_0_28px_rgba(0,129,251,0.22)] transition-[transform,box-shadow,border-color] duration-300 group hover:-translate-y-1.5 cursor-pointer"
+                    className="relative overflow-hidden w-full sm:flex-1 flex items-center gap-3 sm:gap-3.5 px-3.5 py-2.5 sm:px-5 sm:py-3.5 rounded-2xl bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(14,14,20,0.82)_55%,rgba(0,129,251,0.07)_100%)] backdrop-blur-xl border border-[rgba(229,199,122,0.22)] hover:border-[rgba(243,217,147,0.65)] shadow-[0_14px_35px_rgba(0,0,0,0.65),0_0_22px_rgba(229,199,122,0.12),inset_0_1px_0_rgba(255,255,255,0.16)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.8),0_0_28px_rgba(0,129,251,0.22)] transition-[transform,box-shadow,border-color] duration-300 group hover:-translate-y-1.5 cursor-pointer"
                   >
                     <BorderBeam color="#F3D993" duration={3} />
-                    <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#0081FB]/25 via-[#0064E0]/10 to-[#121218] border border-[rgba(0,129,251,0.4)] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:border-[#0081FB] transition-all p-2">
+                    <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#0081FB]/25 via-[#0064E0]/10 to-[#121218] border border-[rgba(0,129,251,0.4)] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:border-[#0081FB] transition-all p-2">
                       <MetaIcon className="w-full h-full object-contain" />
                     </div>
-                    <div className="relative text-left flex-1 min-w-0 pr-1">
-                      <div className="flex items-center gap-2">
+                    <div className="relative text-left flex-1 min-w-0">
+                      <div className="flex items-center justify-between sm:justify-start gap-2">
                         <span className="text-sm sm:text-[15px] font-bold text-[#F8F8FA] group-hover:text-[#F3D993] transition-colors truncate">
                           Meta Ads
                         </span>
@@ -603,7 +604,7 @@ export default function Home(): React.JSX.Element {
                           Partner
                         </span>
                       </div>
-                      <p className="text-[11px] sm:text-xs text-[#C4C4CE] mt-1 font-medium truncate">
+                      <p className="text-[11px] sm:text-xs text-[#C4C4CE] mt-0.5 sm:mt-1 font-medium truncate">
                         FB &amp; Instagram Funnels
                       </p>
                     </div>
@@ -612,14 +613,14 @@ export default function Home(): React.JSX.Element {
                   <NextLink
                     href="#google-ads"
                     onClick={lenisJump("google-ads")}
-                    className="relative overflow-hidden w-full sm:flex-1 flex items-center gap-3.5 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(14,14,20,0.82)_55%,rgba(251,188,4,0.07)_100%)] backdrop-blur-xl border border-[rgba(229,199,122,0.22)] hover:border-[rgba(243,217,147,0.65)] shadow-[0_14px_35px_rgba(0,0,0,0.65),0_0_22px_rgba(94,200,245,0.12),inset_0_1px_0_rgba(255,255,255,0.16)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.8),0_0_28px_rgba(212,175,55,0.22)] transition-[transform,box-shadow,border-color] duration-300 group hover:-translate-y-1.5 cursor-pointer"
+                    className="relative overflow-hidden w-full sm:flex-1 flex items-center gap-3 sm:gap-3.5 px-3.5 py-2.5 sm:px-5 sm:py-3.5 rounded-2xl bg-[linear-gradient(135deg,rgba(255,255,255,0.06)_0%,rgba(14,14,20,0.82)_55%,rgba(251,188,4,0.07)_100%)] backdrop-blur-xl border border-[rgba(229,199,122,0.22)] hover:border-[rgba(243,217,147,0.65)] shadow-[0_14px_35px_rgba(0,0,0,0.65),0_0_22px_rgba(94,200,245,0.12),inset_0_1px_0_rgba(255,255,255,0.16)] hover:shadow-[0_20px_45px_rgba(0,0,0,0.8),0_0_28px_rgba(212,175,55,0.22)] transition-[transform,box-shadow,border-color] duration-300 group hover:-translate-y-1.5 cursor-pointer"
                   >
                     <BorderBeam color="#6FD3FF" duration={3} delay={-0.4} />
-                    <div className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#4285F4]/25 via-[#FBBC04]/10 to-[#121218] border border-[rgba(66,133,244,0.4)] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:border-[#4285F4] transition-all p-2">
+                    <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#4285F4]/25 via-[#FBBC04]/10 to-[#121218] border border-[rgba(66,133,244,0.4)] flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:border-[#4285F4] transition-all p-2">
                       <GoogleAdsIcon className="w-full h-full object-contain" />
                     </div>
-                    <div className="relative text-left flex-1 min-w-0 pr-1">
-                      <div className="flex items-center gap-2">
+                    <div className="relative text-left flex-1 min-w-0">
+                      <div className="flex items-center justify-between sm:justify-start gap-2">
                         <span className="text-sm sm:text-[15px] font-bold text-[#F8F8FA] group-hover:text-[#F3D993] transition-colors truncate">
                           Google Ads
                         </span>
@@ -627,7 +628,7 @@ export default function Home(): React.JSX.Element {
                           Premier
                         </span>
                       </div>
-                      <p className="text-[11px] sm:text-xs text-[#C4C4CE] mt-1 font-medium truncate">
+                      <p className="text-[11px] sm:text-xs text-[#C4C4CE] mt-0.5 sm:mt-1 font-medium truncate">
                         Search, Shopping &amp; PMax
                       </p>
                     </div>
@@ -641,25 +642,25 @@ export default function Home(): React.JSX.Element {
               </div>
  
               {/* SHOWREEL / COMMAND CENTER VIDEO CARD */}
-              <div ref={dashboardRef} className="relative mt-12 sm:mt-16 w-full">
+              <div ref={dashboardRef} className="relative mt-6 sm:mt-16 mb-2 sm:mb-0 w-full mx-auto">
                 <div
-                  className="hero-video-card relative w-full rounded-[26px] sm:rounded-[32px] p-[1.5px] overflow-hidden shadow-[0_40px_120px_rgba(0,0,0,0.95),0_0_65px_rgba(212,175,55,0.16)] group"
+                  className="hero-video-card relative w-full mx-auto rounded-[16px] sm:rounded-[32px] p-0 sm:p-[1.5px] overflow-hidden shadow-lg sm:shadow-[0_40px_120px_rgba(0,0,0,0.95),0_0_65px_rgba(212,175,55,0.16)] group"
                   style={{ willChange: "transform, opacity" }}
                 >
                   <div
-                    className="pointer-events-none absolute -inset-[100%] opacity-75"
+                    className="hidden sm:block pointer-events-none absolute -inset-[100%] opacity-75"
                     style={{
                       background:
                         "conic-gradient(from 0deg, transparent 0 280deg, #D4AF37 320deg, #FFF6D6 345deg, transparent 360deg)",
                       animation: "mfaBorderSpin 8s linear infinite",
                     }}
                   />
-                  <div className="pointer-events-none absolute inset-0 rounded-[26px] sm:rounded-[32px] border border-[rgba(229,199,122,0.32)]" />
+                  <div className="pointer-events-none absolute inset-0 rounded-[16px] sm:rounded-[32px] border border-[rgba(229,199,122,0.28)] sm:border-[rgba(229,199,122,0.32)]" />
  
-                  <div className="relative rounded-[25px] sm:rounded-[31px] bg-[#07070B] overflow-hidden">
-                    <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#F3D993] to-transparent opacity-90 z-20" />
+                  <div className="relative rounded-[16px] sm:rounded-[31px] bg-[#07070B] overflow-hidden">
+                    <div className="hidden sm:block absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#F3D993] to-transparent opacity-90 z-20" />
  
-                    <div className="relative w-full aspect-[16/9] sm:aspect-[16/9] md:aspect-[21/9] lg:aspect-[16/9] max-h-[580px] overflow-hidden bg-black flex items-center justify-center">
+                    <div className="relative w-full aspect-[16/9] md:aspect-[21/9] lg:aspect-[16/9] max-h-[580px] overflow-hidden bg-black flex items-center justify-center">
                       <video
                         ref={videoRef}
                         autoPlay
@@ -667,18 +668,18 @@ export default function Home(): React.JSX.Element {
                         muted
                         playsInline
                         preload="metadata"
-                        className="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.02]"
+                        className="block w-full h-full object-cover object-center sm:transition-transform sm:duration-1000 sm:ease-out sm:group-hover:scale-[1.02]"
                       >
                         <source src="/home-video.mp4" type="video/mp4" />
                         Your browser does not support the video tag.
                       </video>
  
-                      <div className="pointer-events-none absolute top-4 left-4 w-5 h-5 border-t-2 border-l-2 border-[#E5C77A]/60 rounded-tl-md" />
-                      <div className="pointer-events-none absolute top-4 right-4 w-5 h-5 border-t-2 border-r-2 border-[#E5C77A]/60 rounded-tr-md" />
-                      <div className="pointer-events-none absolute bottom-4 left-4 w-5 h-5 border-b-2 border-l-2 border-[#E5C77A]/60 rounded-bl-md" />
-                      <div className="pointer-events-none absolute bottom-4 right-4 w-5 h-5 border-b-2 border-r-2 border-[#E5C77A]/60 rounded-br-md" />
+                      <div className="hidden sm:block pointer-events-none absolute top-4 left-4 w-5 h-5 border-t-2 border-l-2 border-[#E5C77A]/60 rounded-tl-md" />
+                      <div className="hidden sm:block pointer-events-none absolute top-4 right-4 w-5 h-5 border-t-2 border-r-2 border-[#E5C77A]/60 rounded-tr-md" />
+                      <div className="hidden sm:block pointer-events-none absolute bottom-4 left-4 w-5 h-5 border-b-2 border-l-2 border-[#E5C77A]/60 rounded-bl-md" />
+                      <div className="hidden sm:block pointer-events-none absolute bottom-4 right-4 w-5 h-5 border-b-2 border-r-2 border-[#E5C77A]/60 rounded-br-md" />
  
-                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050508] via-[#050508]/40 to-transparent" />
+                      <div className="hidden sm:block pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050508] via-[#050508]/40 to-transparent" />
                     </div>
                   </div>
                 </div>

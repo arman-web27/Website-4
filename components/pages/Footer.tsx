@@ -77,11 +77,11 @@ export default function Footer() {
   };
 
   const renderColumn = (title: string, links: FooterLink[]) => (
-    <div>
-      <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[#E5C77A]">
+    <div className="min-w-0">
+      <h3 className="mb-3 sm:mb-4 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[#E5C77A]">
         {title}
       </h3>
-      <ul className="space-y-2.5">
+      <ul className="space-y-2 sm:space-y-2.5">
         {links.map((link) => (
           <li key={link.label}>
             <a
@@ -91,7 +91,7 @@ export default function Footer() {
               }
               target={link.external ? "_blank" : undefined}
               rel={link.external ? "noopener noreferrer" : undefined}
-              className="text-sm font-medium text-[#C8C8D2] transition-colors duration-200 hover:text-[#F3D993]"
+              className="text-[13px] sm:text-sm font-medium text-[#C8C8D2] transition-colors duration-200 hover:text-[#F3D993]"
             >
               {link.label}
             </a>
@@ -104,11 +104,11 @@ export default function Footer() {
   return (
     <footer className="relative z-10 w-full overflow-hidden bg-[#050505] text-white">
       <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-        <div className="mx-auto max-w-6xl border-t border-[rgba(229,199,122,0.18)] pt-14 sm:pt-16 pb-0">
+        <div className="mx-auto max-w-6xl border-t border-[rgba(229,199,122,0.18)] pt-10 sm:pt-16 pb-0">
           {/* Upper Multi-Column Row */}
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8 items-start">
+          <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-8 items-start">
             {/* Left Brand Statement, Location & Legal */}
-            <div className="lg:col-span-4 space-y-4">
+            <div className="lg:col-span-4 space-y-3 sm:space-y-4">
               <p className="text-xl sm:text-2xl leading-[1.28] tracking-tight font-extrabold text-[#FAFAFC]">
                 Scaling <span className="text-[#C8C8D2] font-semibold">the Future of</span>{" "}
                 <br className="hidden sm:inline" />
@@ -138,7 +138,7 @@ export default function Footer() {
             </div>
 
             {/* Center 3 Link Columns */}
-            <div className="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 gap-8">
+            <div className="lg:col-span-5 grid grid-cols-3 gap-3 sm:gap-8">
               {renderColumn("Company", COMPANY_LINKS)}
               {renderColumn("Services", SERVICE_LINKS)}
               {renderColumn("Social", SOCIAL_LINKS)}
@@ -148,7 +148,7 @@ export default function Footer() {
             <div className="lg:col-span-3 lg:text-right">
               <a
                 href="mailto:info@adyguru.com"
-                className="group inline-block text-xl sm:text-2xl lg:text-[21px] xl:text-[24px] font-bold tracking-tight transition-colors duration-200"
+                className="group inline-block text-lg sm:text-2xl lg:text-[21px] xl:text-[24px] font-bold tracking-tight transition-colors duration-200"
               >
                 <span className="text-[#FAFAFC] transition-colors duration-200 group-hover:text-[#F3D993]">
                   info
@@ -161,7 +161,7 @@ export default function Footer() {
           </div>
 
           {/* Bottom Giant Wordmark (Edge-to-edge aligned with Navbar max-w-6xl, localized cursor shine) */}
-          <div className="mt-12 sm:mt-14 select-none leading-none cursor-default">
+          <div className="mt-8 sm:mt-14 select-none leading-none cursor-default">
             <svg
               ref={wordmarkSvgRef}
               viewBox="0 0 1152 242"

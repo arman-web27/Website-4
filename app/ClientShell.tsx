@@ -177,19 +177,23 @@ export default function ClientShell({ children }: { children: ReactNode }) {
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 1.0,
       smoothWheel: true,
-      wheelMultiplier: 1,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.15,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     });
 
+    ScrollTrigger.config({ ignoreMobileResize: true });
     lenis.on("scroll", ScrollTrigger.update);
 
-    const update = (time: number) => {
-      lenis.raf(time * 1000);
+    let lenisRafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      lenisRafId = requestAnimationFrame(raf);
     };
+    lenisRafId = requestAnimationFrame(raf);
 
-    gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(500, 33);
     ScrollTrigger.refresh();
 
@@ -211,7 +215,7 @@ export default function ClientShell({ children }: { children: ReactNode }) {
     return () => {
       if (loadRefreshTimer) clearTimeout(loadRefreshTimer);
       window.removeEventListener("load", onLoadRefresh);
-      gsap.ticker.remove(update);
+      cancelAnimationFrame(lenisRafId);
       lenis.destroy();
       (window as unknown as { __lenis?: Lenis | null }).__lenis = null;
     };

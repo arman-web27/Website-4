@@ -252,7 +252,7 @@ export default function Faq(): React.JSX.Element {
                             delay: 0.06,
                             ease: [0.22, 1, 0.36, 1],
                           }}
-                          className="text-xs sm:text-sm text-[#C8C8D2] leading-relaxed sm:pl-[3.25rem]"
+                          className="text-sm sm:text-sm text-[#C8C8D2] leading-relaxed sm:pl-[3.25rem]"
                         >
                           {faq.a}
                         </motion.p>

@@ -75,7 +75,6 @@ function ScrollExpandMedia({
 
   const mediaScale = useTransform(smoothProgress, [0, 0.5, 0.9], [0.97, 1.05, 1.12]);
   const mediaOpacity = useTransform(smoothProgress, [0, 0.36, 0.85], [1, 0.96, 0.14]);
-  const mediaBlur = useTransform(smoothProgress, [0.42, 0.85], ["blur(0px)", "blur(6px)"]);
 
   const leftTextX = useTransform(
     smoothProgress,
@@ -107,13 +106,13 @@ function ScrollExpandMedia({
       {/* Sticky Scroll-Portal Stage */}
       <div
         ref={trackRef}
-        className={prefersReduced ? "relative py-6" : "relative h-[160vh] md:h-[180vh]"}
+        className={prefersReduced ? "relative py-6" : "relative h-[135vh] sm:h-[160vh] md:h-[180vh]"}
       >
         <div
           className={
             prefersReduced
               ? "relative flex flex-col items-center justify-start w-full gap-6 px-4"
-              : "sticky top-16 sm:top-20 min-h-[540px] sm:min-h-[620px] w-full flex flex-col items-center justify-center pt-4 sm:pt-6 pb-8 sm:pb-10 overflow-hidden px-4"
+              : "sticky top-16 sm:top-20 min-h-[460px] sm:min-h-[620px] w-full flex flex-col items-center justify-center pt-4 sm:pt-6 pb-4 sm:pb-10 overflow-hidden px-4"
           }
         >
           {/* Ambient Background Layer */}
@@ -148,7 +147,6 @@ function ScrollExpandMedia({
                     : {
                         scale: mediaScale,
                         opacity: mediaOpacity,
-                        filter: mediaBlur,
                       }
                 }
               >
@@ -283,7 +281,7 @@ function ScrollExpandMedia({
           whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.65, ease: "easeOut" }}
-          className="w-full -mt-14 sm:-mt-24 relative z-30"
+          className="w-full -mt-24 sm:-mt-28 relative z-30"
         >
           {children}
         </motion.div>
@@ -666,7 +664,7 @@ export default function About(): React.JSX.Element {
       >
         <div>
           {/* Story & Stats */}
-          <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mb-14 sm:mb-20 relative z-10">
+          <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mb-10 sm:mb-14 relative z-10">
             <div className="max-w-6xl mx-auto">
               <div className="p-6 sm:p-8 rounded-3xl bg-[linear-gradient(135deg,rgba(255,255,255,0.04)_0%,rgba(14,14,20,0.88)_48%,rgba(229,199,122,0.05)_100%)] backdrop-blur-xl border border-[rgba(229,199,122,0.28)] shadow-[0_32px_70px_-24px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,243,210,0.12)]">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
@@ -721,9 +719,9 @@ export default function About(): React.JSX.Element {
           </section>
 
           {/* Journey Timeline */}
-          <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mb-10 sm:mb-14 relative z-10">
+          <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mb-8 sm:mb-12 relative z-10">
             <div className="max-w-6xl mx-auto">
-              <div className="about-stagger-block text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+              <div className="about-stagger-block text-center max-w-2xl mx-auto mb-8 sm:mb-14">
                 <div className="about-stagger-item inline-flex items-center justify-center gap-3 mb-3">
                   <span className="w-8 sm:w-12 h-px bg-gradient-to-r from-transparent to-[#E5C77A]/70" />
                   <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#E5C77A]">
@@ -750,7 +748,7 @@ export default function About(): React.JSX.Element {
                   className="origin-top absolute left-3 md:left-1/2 top-2 bottom-2 w-px bg-gradient-to-b from-[#F3D993] via-[#D4AF37] to-[#D4AF37]/40 md:-translate-x-px"
                 />
 
-                <div className="space-y-12 sm:space-y-16 md:space-y-20">
+                <div className="space-y-8 sm:space-y-12 md:space-y-16">
                   {milestones.map((m, i) => {
                     const imageLeft = i % 2 === 0;
                     return (
@@ -803,9 +801,9 @@ export default function About(): React.JSX.Element {
           </section>
 
           {/* OUR CLIENTS */}
-          <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mb-0 pb-2 relative z-10">
+          <section className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 mb-0 pb-4 sm:pb-6 relative z-10">
             <div className="max-w-6xl mx-auto about-stagger-block">
-              <h2 className="about-stagger-item text-center text-2xl sm:text-3xl font-extrabold uppercase tracking-[0.16em] text-[#FAFAFC] mb-7 sm:mb-9">
+              <h2 className="about-stagger-item text-center text-2xl sm:text-3xl font-extrabold uppercase tracking-[0.16em] text-[#FAFAFC] mb-5 sm:mb-7">
                 OUR <span className="gold-gradient-text">CLIENTS</span>
               </h2>
 
