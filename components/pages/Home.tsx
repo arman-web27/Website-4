@@ -1,10 +1,10 @@
 "use client";
  
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import NextLink from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { PointerHighlight } from "@/components/ui/pointer-highlight";
 import {
   Award,
   Target,
@@ -67,65 +67,6 @@ function GoogleAdsIcon({ className = "w-8 h-8" }: { className?: string }): React
         fill="#34A853"
       />
     </svg>
-  );
-}
- 
-const DYNAMIC_KEYWORDS = ["Growth.", "Sales.", "Conversions.", "Results."];
- 
-/**
- * Aceternity-style LayoutTextFlip
- * `glowRef` = overlay that the golden ribbon lights up when it sweeps past the pill (GIF effect).
- */
-function LayoutTextFlip({
-  text,
-  words = DYNAMIC_KEYWORDS,
-  duration = 3000,
-}: {
-  text?: string;
-  words?: string[];
-  duration?: number;
-}): React.JSX.Element {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const prefersReduced = useReducedMotion();
- 
-  useEffect(() => {
-    if (prefersReduced || words.length <= 1) return;
-    const interval = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % words.length);
-    }, duration);
-    return () => clearInterval(interval);
-  }, [duration, prefersReduced, words.length]);
- 
-  return (
-    <span className="relative inline-flex flex-wrap items-center justify-center gap-3 text-center">
-      {text && (
-        <motion.span
-          layoutId="subtext"
-          className="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#FAFAFC]"
-        >
-          {text}
-        </motion.span>
-      )}
- 
-      <motion.span
-        layout
-        transition={{ layout: { duration: 0.65, ease: [0.16, 1, 0.3, 1] } }}
-        className="relative inline-flex items-center justify-center overflow-hidden px-2 py-0.5"
-      >
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={currentIndex}
-            initial={prefersReduced ? false : { y: -26, filter: "blur(6px)", opacity: 0 }}
-            animate={prefersReduced ? { opacity: 1 } : { y: 0, filter: "blur(0px)", opacity: 1 }}
-            exit={prefersReduced ? undefined : { y: 28, filter: "blur(6px)", opacity: 0 }}
-            transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-            className="relative inline-block whitespace-nowrap will-change-[transform,opacity,filter] bg-[linear-gradient(180deg,#FFF8DC_0%,#F3D993_35%,#D4AF37_75%,#AA7C11_100%)] bg-clip-text text-transparent drop-shadow-[0_4px_20px_rgba(229,199,122,0.35)]"
-          >
-            {words[currentIndex]}
-          </motion.span>
-        </AnimatePresence>
-      </motion.span>
-    </span>
   );
 }
  
@@ -626,8 +567,16 @@ export default function Home(): React.JSX.Element {
                   </div>
  
                   {/* Line 3 */}
-                  <div ref={line3Ref} className="mt-1 flex items-center justify-center">
-                    <LayoutTextFlip words={DYNAMIC_KEYWORDS} duration={3000} />
+                  <div ref={line3Ref} className="mt-2 flex items-center justify-center">
+                    <PointerHighlight
+                      rectangleClassName="bg-[#1A1814]/95 border-[#D4AF37]/55 rounded-lg"
+                      pointerClassName="h-5 w-5 text-yellow-500"
+                      delay={2.7}
+                    >
+                      <span className="relative z-10 inline-block px-3.5 py-0.5 bg-[linear-gradient(180deg,#FFF8DC_0%,#F3D993_35%,#D4AF37_75%,#AA7C11_100%)] bg-clip-text text-transparent">
+                        Growth.
+                      </span>
+                    </PointerHighlight>
                   </div>
                 </h1>
  
